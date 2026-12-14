@@ -37,7 +37,7 @@ Estimation scripts are in `code/code_linear_1999_2023/` unless another folder is
 | Tables S10–S13, Fig. S11 | `20_*_yield_cv_*`, `21_*_julaug_obs_*`, `18_*_purity_*`, `19_ols_*_obs_number_*` | `19_obs_number_boxplot_by_year.R`, `code/tables/` |
 | Fig. 5, Figs. S12–S13 | `15_build_cmip6_county_ensemble.py`, `19_full_binned_models_export_for_scenarios.R`, `4v_*.ipynb` (2012 drought), `5v_*_cmip6_clean.ipynb` (2030s, SSP5-8.5) | `14_fig5_figS12_science_style.py` (see below) |
 | Table S9 | — | `5c_weather_conditions_used_in_scenario_analysis_cmip6_clean.ipynb`, `code/tables/` |
-| Table S14 | — | `code/output_scenario_1999_2023/low_till_duration_distribution_table_bins_2005_2012_2023_2035.csv` |
+| Table S14 | — | `code/output_scenario_1999_2023/low_till_duration_distribution_fig3_bins_2005_2012_2023_2035.csv` (rows `crop = pooled`, column `pct_fields`) |
 
 `14_fig5_figS12_science_style.py` writes Fig. 5 with `MODEL=joint_cells` (`Fig5_cmip6_clean_joint_cells`), Fig. S12
 with the default `MODEL=edd_bins` (`Fig5_cmip6_clean`), and Fig. S13 with `MODEL=joint_cells`
