@@ -1,3 +1,5 @@
+## Input: calibrated field-year panel, data/1_Field_yield_tillage_all/processed_smooth_1999_2023_calibrated/;
+## all fields kept (incl. early adopters); outputs go to code/output_*_1999_2023/.
 ###############################################################################
 ##  Cumulative low-till effect on log yield -- SOYBEAN
 ##  Companion to 1_2 (continuous streak). Two-way fixed effects, field and year.
@@ -29,7 +31,7 @@
 ## alone. If you leave it as "", the script locates the project automatically.
 ##
 ## Required layout under that folder:
-##   data/Field_yield_tillage/processed_smooth_1999_2023/soy_yield_tillage_XX_1999_2023.csv
+##   data/1_Field_yield_tillage_all/processed_smooth_1999_2023_calibrated/soy_yield_tillage_XX_1999_2023.csv
 ##   data/PRISM/PRISM_climate_1999_2023.csv
 ##   data/irrigation/field_irrigation_ever_only_irrigated.csv
 ## ============================================================================
@@ -63,8 +65,8 @@ find_root_dir <- function() {
     unique(out)
   }
   looks_like_root <- function(p) {
-    dir.exists(file.path(p, "data", "Field_yield_tillage",
-                         "processed_smooth_1999_2023")) &&
+    dir.exists(file.path(p, "data", "1_Field_yield_tillage_all",
+                         "processed_smooth_1999_2023_calibrated")) &&
       file.exists(file.path(p, "data", "PRISM", "PRISM_climate_1999_2023.csv"))
   }
   candidates <- character()
@@ -73,7 +75,7 @@ find_root_dir <- function() {
     if (is.character(ov) && length(ov) == 1L && nzchar(ov)) {
       if (!looks_like_root(ov))
         stop("ROOT_OVERRIDE is set to '", ov, "' but that folder does not contain\n",
-             "  data/Field_yield_tillage/processed_smooth_1999_2023/  and\n",
+             "  data/1_Field_yield_tillage_all/processed_smooth_1999_2023_calibrated/  and\n",
              "  data/PRISM/PRISM_climate_1999_2023.csv\n",
              "Fix the path or set it back to \"\" for automatic detection.")
       return(normalizePath(ov))
@@ -103,7 +105,7 @@ find_root_dir <- function() {
 
 root_dir   <- find_root_dir()
 data_dir   <- file.path(root_dir, "data")
-output_dir <- file.path(root_dir, "output_linear_1999_2023",
+output_dir <- file.path(root_dir, "code", "output_linear_1999_2023",
                         paste0("4_", CROP, "_cumulative_field_year"))
 dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
 message("Project root : ", root_dir)
@@ -117,7 +119,7 @@ binit <- function(x) factor(fifelse(x == 0, "0", fifelse(x <= 4, "1_4",
   fifelse(x <= 19, "15_19", "20+"))))), levels = BL)
 
 ## ------------------------------- load ---------------------------------------
-fdir <- file.path(data_dir, "Field_yield_tillage", "processed_smooth_1999_2023")
+fdir <- file.path(data_dir, "1_Field_yield_tillage_all", "processed_smooth_1999_2023_calibrated")
 fs <- list.files(fdir, pattern = paste0("^", CROP, "_yield_tillage_[A-Z]{2}_1999_2023\\.csv$"),
                  full.names = TRUE)
 if (!length(fs)) stop("No panel files found in ", fdir)
@@ -146,7 +148,8 @@ dt <- dt[!OBJECTID %in% as.character(irr$OBJECTID)]
 ## drop fields already in low till at the start of the panel
 omit <- unique(c(dt[year == 1999L & till_1_count == 1L, OBJECTID],
                  dt[year == 2000L & till_1_count == 2L, OBJECTID]))
-dt <- dt[!OBJECTID %in% omit]
+# ALL-SAMPLE RERUN: early adopters (low till in 1999 or 1999-2000) are kept
+# dt <- dt[!OBJECTID %in% omit]
 
 if (FIELD_FRAC < 1) {
   set.seed(SEED)
@@ -251,3 +254,32 @@ fwrite(out, fout)
 cat("\nWrote ", fout, "\n", sep = "")
 cat("Wrote ", file.path(output_dir, paste0(CROP, "_cumulative_sample_composition.csv")),
     "\n", sep = "")
+
+## ---------------- export in the layout read by visualization notebooks 3_x ----------------
+## Added for the calibrated rerun: the Fig. 3 notebooks read "cumulative" results from
+## 1_<crop>_linear_..._cumulative and the duration-bin folder ..._cumulative, which no
+## script in code/ writes. Model (3) is the linear cumulative fit and (6) the binned one,
+## both on the full sample.
+oroot <- file.path(root_dir, "code", "output_linear_1999_2023")
+lin_dir <- file.path(oroot, paste0("1_", CROP, "_linear_field_year_all_fields_cumulative"))
+bin_dir <- file.path(oroot, paste0("1_", CROP,
+  if (CROP == "corn") "_duration_bins" else "_bins", "_field_year_all_fields_cumulative"))
+dir.create(lin_dir, recursive = TRUE, showWarnings = FALSE)
+dir.create(bin_dir, recursive = TRUE, showWarnings = FALSE)
+
+lin <- copy(res[[3]])[, term := fifelse(term == "cum", "low_till_duration", term)]
+fwrite(lin[, .(term, estimate, std_error, t_value, p_value, pct_effect,
+               pct_effect_low = pct_lo, pct_effect_high = pct_hi)],
+       file.path(lin_dir, paste0(CROP, "_ols_field_year_terms.csv")))
+fwrite(dt[, .(sample = "estimation_sample_after_weather_join", observations = .N,
+              fields = uniqueN(OBJECTID), counties = uniqueN(FIPS), years = uniqueN(year))],
+       file.path(lin_dir, paste0(CROP, "_sample_counts.csv")))
+
+bt <- copy(res[[6]])[, term := sub("^cum_bin::", "till_duration_bin::", term)]
+fwrite(bt[, .(term, estimate, std_error, t_value, p_value)],
+       file.path(bin_dir, paste0(CROP, "_fe_duration_bins_clean_climate_terms.csv")))
+bc <- dt[, .(observations = .N, fields = uniqueN(OBJECTID), counties = uniqueN(FIPS),
+             acres = sum(size)), by = .(till_duration_bin = cum_bin)]
+setorder(bc, till_duration_bin)
+fwrite(bc, file.path(bin_dir, paste0(CROP, "_fe_duration_bins_clean_climate_sample_counts.csv")))
+cat("Wrote Fig. 3 inputs to ", lin_dir, " and ", bin_dir, "\n", sep = "")

@@ -1,0 +1,20 @@
+OLS estimation, Dep. Var.: log_y
+Observations: 18,721,503
+Weights: size
+Fixed-effects: OBJECTID: 2,715,284,  year: 25
+Standard-errors: Clustered (FIPS) 
+                          Estimate Std. Error   t value   Pr(>|t|)    
+till_duration_bin::1_4    0.002715   0.001468   1.84977 6.4725e-02 .  
+till_duration_bin::5_9    0.006789   0.002013   3.37230 7.8220e-04 ***
+till_duration_bin::10_14  0.013807   0.002553   5.40777 8.4938e-08 ***
+till_duration_bin::15_19  0.025794   0.003351   7.69752 4.2054e-14 ***
+till_duration_bin::20+    0.027273   0.004196   6.49901 1.4422e-10 ***
+GDD_4_5                   0.000567   0.000041  13.86227  < 2.2e-16 ***
+PPT_4_5                  -0.000124   0.000014  -8.67404  < 2.2e-16 ***
+GDD_6_9                   0.000033   0.000027   1.19516 2.3239e-01    
+PPT_6_9                   0.000098   0.000011   8.74197  < 2.2e-16 ***
+EDD_6_9                  -0.005647   0.000157 -36.08070  < 2.2e-16 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+RMSE: 1.28159     Adj. R2: 0.680056
+                Within R2: 0.128425

@@ -1,0 +1,44 @@
+Output: <repo>/code/output_linear_1999_2023/13_output_sunab_weather_binned/soy_joint_edd_ppt_quartile_ref_k0_frac0.5
+Sample: 10,390,207 field-years | 1,622,657 fields | never-adopter fields 5.9%
+  7 thin cell(s) (8,355 obs, 0.13% of treated) folded into the reference
+NOTE: 220,886/0 fixed-effect singletons were removed (220,886 observations).
+                   quantity    pct     lo     hi        p
+                     <char>  <num>  <num>  <num>    <num>
+1:           effect_neither  0.117  0.070  0.163 8.63e-07
+2:          effect_hot_only  0.257  0.207  0.307 9.50e-24
+3:          effect_dry_only  0.027 -0.035  0.090 3.94e-01
+4:           effect_hot_dry  0.383  0.304  0.462 2.09e-21
+5: diff_hot_only_vs_neither  0.140  0.088  0.192 1.30e-07
+6: diff_dry_only_vs_neither -0.090 -0.146 -0.033 2.03e-03
+7:  diff_hot_dry_vs_neither  0.266  0.190  0.343 8.31e-12
+8:     compound_interaction  0.215  0.119  0.313 1.31e-05
+Key: <quantity>
+                   quantity     SA   TWFE
+                     <char>  <num>  <num>
+1:     compound_interaction  0.215  0.194
+2: diff_dry_only_vs_neither -0.090 -0.088
+3:  diff_hot_dry_vs_neither  0.266  0.292
+4: diff_hot_only_vs_neither  0.140  0.185
+5:          effect_dry_only  0.027  0.019
+6:           effect_hot_dry  0.383  0.398
+7:          effect_hot_only  0.257  0.292
+8:           effect_neither  0.117  0.106
+Wrote <repo>/code/output_linear_1999_2023/13_output_sunab_weather_binned/soy_joint_edd_ppt_quartile_ref_k0_frac0.5
+      153.73 real       147.99 user        25.04 sys
+         17969528832  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             7884500  page reclaims
+               95339  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 562  voluntary context switches
+              267266  involuntary context switches
+       2008425042507  instructions retired
+        572809836748  cycles elapsed
+         25672799664  peak memory footprint

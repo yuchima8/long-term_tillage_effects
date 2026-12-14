@@ -1,0 +1,27 @@
+Output: <repo>/code/output_linear_1999_2023/13_output_sunab_weather_binned/soy_25_50_25_ref_k0
+Sample: 20,796,610 field-years | 3,246,097 fields | never-adopter fields 5.9%
+
+=== GDD_4_5 (25_50_25) ===
+  2 thin cell(s) (1,932 obs, 0.02% of treated) folded into the reference
+Error in feols(as.formula(paste("log_yield ~", paste(rhs, collapse = " + "),  : 
+  Error : vector memory limit of 32.0 Gb reached, see mem.maxVSize()
+Calls: lapply -> FUN -> feols
+Execution halted
+       75.68 real       227.17 user        28.21 sys
+         10445406208  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             4586802  page reclaims
+               95209  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 485  voluntary context switches
+             1128013  involuntary context switches
+       3131166993186  instructions retired
+        796150225509  cycles elapsed
+         25134964784  peak memory footprint

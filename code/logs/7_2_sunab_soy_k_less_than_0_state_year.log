@@ -1,0 +1,30 @@
+Reading soy field-year panel ...
+  9 state file(s)
+            used   (Mb) gc trigger   (Mb) limit (Mb)  max used   (Mb)
+Ncells   4491612  239.9   13089915  699.1         NA  13089915  699.1
+Vcells 313306368 2390.4  984711237 7512.8      32768 970531607 7404.6
+Sample: 20,796,610 field-years | 3,246,097 fields | adopters 19,565,206 | never-adopters 1,231,404 (5.9% of fields)
+Fitting saturated model (20 cells, FE = OBJECTID + year^state) ...
+NOTE: 441,468/0 fixed-effect singletons were removed (441,468 observations).
+
+Sun-Abraham IW event study -- soy | reference k<0 | FE OBJECTID + year^state | obs 20,355,142
+  rel k      period cohorts    estimate         pct           95% CI (pct)
+  <=-11         pre       -   reference      0.000%                      -
+  -10:-8        pre       -   reference      0.000%                      -
+  -7:-5         pre       -   reference      0.000%                      -
+  -4:-3         pre       -   reference      0.000%                      -
+  -2            pre       -   reference      0.000%                      -
+  -1            pre       -   reference      0.000%                      -
+  0            post       5   -0.006919     -0.689% [  -0.947,   -0.431]
+  1:3          post       5   -0.001581     -0.158% [  -0.458,   +0.143]
+  4:8          post       4   -0.000769     -0.077% [  -0.451,   +0.299]
+  9:13         post       3   +0.004796     +0.481% [  -0.030,   +0.994]
+  14:18        post       2   +0.011024     +1.108% [  +0.447,   +1.774]
+  >=19         post       1   +0.012810     +1.289% [  +0.512,   +2.072]
+
+NOTE: cells marked 'reference' are the omitted category and have no coefficient.
+      This reference pins the whole pre-period, so it cannot test pre-trends.
+      Cohorts contributing fall with exposure (1 at the longest bin):
+      with a panel starting in 1999 only early adopters reach 20+ years.
+
+Wrote <repo>/code/output_linear_1999_2023/7_output_sunab/sunab_soy_k_0_field_year_state.csv

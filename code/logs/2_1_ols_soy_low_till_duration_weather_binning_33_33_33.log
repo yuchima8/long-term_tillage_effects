@@ -1,0 +1,20 @@
+Root directory: <repo>
+Crop: soy
+Target rows: 50000000
+Cluster variable: FIPS
+Exclude years: none
+Estimating focal weather-binning model for GDD_4_5 (GDD_4_5) with additive controls: ppt_4_5, GDD_6_9, ppt_6_9, EDD_6_9
+NOTE: 533,384/0 fixed-effect singletons were removed (533,384 observations).
+Estimating focal weather-binning model for PPT_4_5 (ppt_4_5) with additive controls: GDD_4_5, GDD_6_9, ppt_6_9, EDD_6_9
+NOTE: 533,384/0 fixed-effect singletons were removed (533,384 observations).
+Estimating focal weather-binning model for GDD_6_9 (GDD_6_9) with additive controls: GDD_4_5, ppt_4_5, ppt_6_9, EDD_6_9
+NOTE: 533,384/0 fixed-effect singletons were removed (533,384 observations).
+Estimating focal weather-binning model for PPT_6_9 (ppt_6_9) with additive controls: GDD_4_5, ppt_4_5, GDD_6_9, EDD_6_9
+NOTE: 533,384/0 fixed-effect singletons were removed (533,384 observations).
+Estimating focal weather-binning model for EDD_6_9 (EDD_6_9) with additive controls: GDD_4_5, ppt_4_5, GDD_6_9, ppt_6_9
+NOTE: 533,384/0 fixed-effect singletons were removed (533,384 observations).
+Warning messages:
+1: The VCOV matrix is not positive semi-definite and was 'fixed' (see ?vcov). 
+2: The VCOV matrix is not positive semi-definite and was 'fixed' (see ?vcov). 
+Done. Outputs written to <repo>/code/output_linear_1999_2023/2_1_soy_low_till_duration_weather_binning_33_33_33
+Figure files written to <repo>/code/output_linear_1999_2023/2_1_soy_low_till_duration_weather_binning_33_33_33/figures

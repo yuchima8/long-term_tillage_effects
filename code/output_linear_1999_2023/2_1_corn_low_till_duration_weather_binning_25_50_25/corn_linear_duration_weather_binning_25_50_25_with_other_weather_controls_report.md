@@ -22,207 +22,332 @@
 - `additive_control_terms` reports the linear control coefficients for the non-focal weather variables included outside the bins.
 
 ## Sample Counts
-                                                sample observations  fields counties years low_till_observations mean_low_till_duration
-                                                <char>        <int>   <int>    <int> <int>                 <int>                  <num>
-1:                                  full_cleaned_panel     49734268 4287518      798    25                    NA                     NA
-2: clean_controls_and_continuous_low_till_with_weather     26014018 3741900      794    25              11697356               7.746795
-3:                                   estimation_sample     23391541 3381656      794    25              10753030               7.860792
+                                                sample observations  fields
+                                                <char>        <int>   <int>
+1:                                  full_cleaned_panel     51439358 4408427
+2: clean_controls_and_continuous_low_till_with_weather     27959120 4268210
+3:                                   estimation_sample     25254122 3876630
+   counties years low_till_observations mean_low_till_duration
+      <int> <int>                 <int>                  <num>
+1:      799    25                    NA                     NA
+2:      797    25              15514929               8.839200
+3:      797    25              14344510               9.002554
 
 ## Conditional Low-Till Duration Effects by Weather Bin
-    weather_var weather_bin weather_median observations estimate_log_points_per_year    std_error pct_effect_per_year pct_effect_low_per_year
-         <char>      <char>          <num>        <int>                        <num>        <num>               <num>                   <num>
- 1:     GDD_4_5         low     247.536637      5848291                  0.002568866 0.0004451148           0.2572169              0.16978811
- 2:     GDD_4_5      middle     338.633145     11696984                  0.001634559 0.0002928077           0.1635895              0.10612182
- 3:     GDD_4_5        high     458.704294      5846266                  0.002091745 0.0003142612           0.2093934              0.14768822
- 4:     PPT_4_5         low     120.280219      5848028                  0.002162536 0.0003303691           0.2164876              0.15161604
- 5:     PPT_4_5      middle     188.134987     11695851                  0.001737914 0.0002919530           0.1739425              0.11663656
- 6:     PPT_4_5        high     268.433457      5847662                  0.001226971 0.0003438293           0.1227724              0.05532187
- 7:     GDD_6_9         low    1325.957798      5847847                  0.003003493 0.0004972808           0.3008008              0.20308822
- 8:     GDD_6_9      middle    1492.703074     11695752                  0.001674035 0.0003234827           0.1675437              0.10405497
- 9:     GDD_6_9        high    1712.824278      5847942                  0.002203233 0.0003067213           0.2205662              0.16033436
-10:     PPT_6_9         low     261.923568      5848483                  0.003146444 0.0002933404           0.3151399              0.25748060
-11:     PPT_6_9      middle     367.783878     11694562                  0.001959933 0.0002833540           0.1961855              0.14055461
-12:     PPT_6_9        high     514.928912      5848496                  0.001240349 0.0003157038           0.1241119              0.06217632
-13:     EDD_6_9         low       2.099847      5848373                  0.002299211 0.0004426565           0.2301857              0.14326299
-14:     EDD_6_9      middle      10.024067     11694488                  0.001052467 0.0003083052           0.1053021              0.04482889
-15:     EDD_6_9        high      28.373285      5848680                  0.002960121 0.0003048358           0.2964507              0.23654363
-    pct_effect_high_per_year
-                       <num>
- 1:                0.3447219
- 2:                0.2210902
- 3:                0.2711366
- 4:                0.2814011
- 5:                0.2312812
- 6:                0.1902685
- 7:                0.3986087
- 8:                0.2310726
- 9:                0.2808343
-10:                0.3728324
-11:                0.2518473
-12:                0.1860858
-13:                0.3171838
-14:                0.1658118
-15:                0.3563935
+    weather_var weather_bin weather_median observations
+         <char>      <char>          <num>        <int>
+ 1:     GDD_4_5         low     238.786453      6314290
+ 2:     GDD_4_5      middle     329.309082     12626100
+ 3:     GDD_4_5        high     453.996089      6313732
+ 4:     PPT_4_5         low     117.394398      6314787
+ 5:     PPT_4_5      middle     186.188683     12626124
+ 6:     PPT_4_5        high     266.695802      6313211
+ 7:     GDD_6_9         low    1311.383689      6314047
+ 8:     GDD_6_9      middle    1482.662483     12626992
+ 9:     GDD_6_9        high    1706.749962      6313083
+10:     PPT_6_9         low     259.732320      6314043
+11:     PPT_6_9      middle     365.845677     12626449
+12:     PPT_6_9        high     511.140614      6313630
+13:     EDD_6_9         low       1.981402      6312257
+14:     EDD_6_9      middle       9.723979     12627248
+15:     EDD_6_9        high      28.438816      6314617
+    estimate_log_points_per_year    std_error pct_effect_per_year
+                           <num>        <num>               <num>
+ 1:                  0.003137112 0.0004721666           0.3142038
+ 2:                  0.002042386 0.0003309350           0.2044473
+ 3:                  0.001873578 0.0003296800           0.1875334
+ 4:                  0.002386600 0.0003568305           0.2389451
+ 5:                  0.001916778 0.0003068065           0.1918616
+ 6:                  0.001273220 0.0003493696           0.1274031
+ 7:                  0.003159292 0.0004780793           0.3164288
+ 8:                  0.001967506 0.0003729524           0.1969442
+ 9:                  0.002192519 0.0003124420           0.2194924
+10:                  0.003202351 0.0003172495           0.3207484
+11:                  0.002150595 0.0003088339           0.2152909
+12:                  0.001348034 0.0003219591           0.1348943
+13:                  0.002365089 0.0004293317           0.2367888
+14:                  0.001223085 0.0003289595           0.1223834
+15:                  0.003014868 0.0003308500           0.3019418
+    pct_effect_low_per_year pct_effect_high_per_year
+                      <num>                    <num>
+ 1:              0.22141131                0.4070822
+ 2:              0.13947247                0.2694642
+ 3:              0.12281587                0.2522928
+ 4:              0.16886367                0.3090755
+ 5:              0.13163030                0.2521292
+ 6:              0.05886289                0.1959903
+ 7:              0.22247274                0.4104729
+ 8:              0.12372837                0.2702136
+ 9:              0.15813818                0.2808843
+10:              0.25838748                0.3831482
+11:              0.15464752                0.2759710
+12:              0.07172510                0.1981033
+13:              0.15247603                0.3211726
+14:              0.05784920                0.1869591
+15:              0.23692046                0.3670053
 
 ## Additive Other-Weather Control Terms
-    weather_var focal_weather_source_var additive_control      estimate    std_error        ci_low       ci_high
-         <char>                   <char>           <char>         <num>        <num>         <num>         <num>
- 1:     GDD_4_5                  GDD_4_5          ppt_4_5 -1.998422e-04 1.409585e-05 -2.274700e-04 -1.722143e-04
- 2:     GDD_4_5                  GDD_4_5          GDD_6_9  9.945798e-05 3.623008e-05  2.844703e-05  1.704689e-04
- 3:     GDD_4_5                  GDD_4_5          ppt_6_9 -5.110274e-06 1.144979e-05 -2.755187e-05  1.733132e-05
- 4:     GDD_4_5                  GDD_4_5          EDD_6_9 -9.411864e-03 2.393710e-04 -9.881031e-03 -8.942696e-03
- 5:     PPT_4_5                  ppt_4_5          GDD_4_5  2.676139e-04 4.270663e-05  1.839089e-04  3.513189e-04
- 6:     PPT_4_5                  ppt_4_5          GDD_6_9  9.552616e-05 3.635740e-05  2.426566e-05  1.667867e-04
- 7:     PPT_4_5                  ppt_4_5          ppt_6_9 -5.763005e-06 1.111507e-05 -2.754853e-05  1.602252e-05
- 8:     PPT_4_5                  ppt_4_5          EDD_6_9 -9.177376e-03 2.350611e-04 -9.638096e-03 -8.716657e-03
- 9:     GDD_6_9                  GDD_6_9          GDD_4_5  2.762242e-04 4.439298e-05  1.892140e-04  3.632345e-04
-10:     GDD_6_9                  GDD_6_9          ppt_4_5 -2.068517e-04 1.413807e-05 -2.345623e-04 -1.791411e-04
-11:     GDD_6_9                  GDD_6_9          ppt_6_9 -6.507938e-06 1.138594e-05 -2.882438e-05  1.580851e-05
-12:     GDD_6_9                  GDD_6_9          EDD_6_9 -9.495538e-03 2.594829e-04 -1.000412e-02 -8.986951e-03
-13:     PPT_6_9                  ppt_6_9          GDD_4_5  2.288623e-04 4.182639e-05  1.468826e-04  3.108420e-04
-14:     PPT_6_9                  ppt_6_9          ppt_4_5 -2.162615e-04 1.424541e-05 -2.441825e-04 -1.883405e-04
-15:     PPT_6_9                  ppt_6_9          GDD_6_9  1.475953e-04 3.644550e-05  7.616213e-05  2.190285e-04
-16:     PPT_6_9                  ppt_6_9          EDD_6_9 -9.259853e-03 2.302874e-04 -9.711216e-03 -8.808490e-03
-17:     EDD_6_9                  EDD_6_9          GDD_4_5  2.725779e-04 4.494466e-05  1.844863e-04  3.606694e-04
-18:     EDD_6_9                  EDD_6_9          ppt_4_5 -2.036324e-04 1.424800e-05 -2.315585e-04 -1.757063e-04
-19:     EDD_6_9                  EDD_6_9          GDD_6_9  4.033963e-05 3.705391e-05 -3.228604e-05  1.129653e-04
-20:     EDD_6_9                  EDD_6_9          ppt_6_9  1.565854e-05 1.103975e-05 -5.979365e-06  3.729644e-05
-    weather_var focal_weather_source_var additive_control      estimate    std_error        ci_low       ci_high
+    weather_var focal_weather_source_var additive_control      estimate
+         <char>                   <char>           <char>         <num>
+ 1:     GDD_4_5                  GDD_4_5          ppt_4_5 -1.915271e-04
+ 2:     GDD_4_5                  GDD_4_5          GDD_6_9  9.438054e-05
+ 3:     GDD_4_5                  GDD_4_5          ppt_6_9  1.541286e-05
+ 4:     GDD_4_5                  GDD_4_5          EDD_6_9 -9.322076e-03
+ 5:     PPT_4_5                  ppt_4_5          GDD_4_5  3.013063e-04
+ 6:     PPT_4_5                  ppt_4_5          GDD_6_9  9.240208e-05
+ 7:     PPT_4_5                  ppt_4_5          ppt_6_9  1.399918e-05
+ 8:     PPT_4_5                  ppt_4_5          EDD_6_9 -9.107033e-03
+ 9:     GDD_6_9                  GDD_6_9          GDD_4_5  3.001881e-04
+10:     GDD_6_9                  GDD_6_9          ppt_4_5 -1.996751e-04
+11:     GDD_6_9                  GDD_6_9          ppt_6_9  1.425404e-05
+12:     GDD_6_9                  GDD_6_9          EDD_6_9 -9.336719e-03
+13:     PPT_6_9                  ppt_6_9          GDD_4_5  2.544739e-04
+14:     PPT_6_9                  ppt_6_9          ppt_4_5 -2.108111e-04
+15:     PPT_6_9                  ppt_6_9          GDD_6_9  1.562071e-04
+16:     PPT_6_9                  ppt_6_9          EDD_6_9 -9.172915e-03
+17:     EDD_6_9                  EDD_6_9          GDD_4_5  2.991923e-04
+18:     EDD_6_9                  EDD_6_9          ppt_4_5 -2.010609e-04
+19:     EDD_6_9                  EDD_6_9          GDD_6_9  5.746298e-05
+20:     EDD_6_9                  EDD_6_9          ppt_6_9  3.108347e-05
+    weather_var focal_weather_source_var additive_control      estimate
+       std_error        ci_low       ci_high
+           <num>         <num>         <num>
+ 1: 1.402410e-05 -2.190143e-04 -1.640399e-04
+ 2: 3.626634e-05  2.329852e-05  1.654626e-04
+ 3: 1.120596e-05 -6.550823e-06  3.737655e-05
+ 4: 2.385450e-04 -9.789624e-03 -8.854528e-03
+ 5: 4.392533e-05  2.152127e-04  3.874000e-04
+ 6: 3.650733e-05  2.084771e-05  1.639564e-04
+ 7: 1.094026e-05 -7.443741e-06  3.544210e-05
+ 8: 2.371627e-04 -9.571872e-03 -8.642194e-03
+ 9: 4.586479e-05  2.102931e-04  3.900831e-04
+10: 1.429259e-05 -2.276886e-04 -1.716616e-04
+11: 1.122201e-05 -7.741100e-06  3.624919e-05
+12: 2.619898e-04 -9.850220e-03 -8.823219e-03
+13: 4.270307e-05  1.707759e-04  3.381720e-04
+14: 1.433065e-05 -2.388992e-04 -1.827230e-04
+15: 3.665898e-05  8.435551e-05  2.280587e-04
+16: 2.324163e-04 -9.628451e-03 -8.717379e-03
+17: 4.551119e-05  2.099904e-04  3.883943e-04
+18: 1.435062e-05 -2.291882e-04 -1.729337e-04
+19: 3.883906e-05 -1.866158e-05  1.335875e-04
+20: 1.092533e-05  9.669824e-06  5.249711e-05
+       std_error        ci_low       ci_high
 
 ## Model Summaries
 ### GDD_4_5
 OLS estimation, Dep. Var.: log_y
-Observations: 22,970,456
+Observations: 24,743,270
 Weights: size
-Fixed-effects: OBJECTID: 2,960,571,  year: 25
+Fixed-effects: OBJECTID: 3,365,778,  year: 25
 Standard-errors: Clustered (FIPS) 
-                                     Estimate Std. Error    t value   Pr(>|t|)    
-bin_middle                         0.02251876 0.00442656   5.087188 4.5535e-07 ***
-bin_high                           0.05553069 0.00951882   5.833779 7.9308e-09 ***
-duration_years_low                 0.00256887 0.00044511   5.771244 1.1341e-08 ***
-duration_years_middle              0.00163456 0.00029281   5.582362 3.2732e-08 ***
-duration_years_high                0.00209174 0.00031426   6.656070 5.2915e-11 ***
-weather_c_low                      0.00020558 0.00006561   3.133427 1.7922e-03 ** 
-weather_c_middle                   0.00010689 0.00005962   1.792998 7.3360e-02 .  
-weather_c_high                     0.00022471 0.00007266   3.092613 2.0545e-03 ** 
-duration_years_x_weather_c_low    -0.00000463 0.00000736  -0.629538 5.2918e-01    
-duration_years_x_weather_c_middle  0.00000258 0.00000508   0.507045 6.1227e-01    
-duration_years_x_weather_c_high    0.00001273 0.00000473   2.691741 7.2599e-03 ** 
-ppt_4_5                           -0.00019984 0.00001410 -14.177378  < 2.2e-16 ***
-GDD_6_9                            0.00009946 0.00003623   2.745177 6.1866e-03 ** 
-ppt_6_9                           -0.00000511 0.00001145  -0.446320 6.5549e-01    
-EDD_6_9                           -0.00941186 0.00023937 -39.319146  < 2.2e-16 ***
+                                     Estimate Std. Error    t value   Pr(>|t|)
+bin_middle                         0.02637578 0.00470800   5.602334 2.9292e-08
+bin_high                           0.06408770 0.01010684   6.341021 3.8544e-10
+duration_years_low                 0.00313711 0.00047217   6.644079 5.7112e-11
+duration_years_middle              0.00204239 0.00033094   6.171561 1.0843e-09
+duration_years_high                0.00187358 0.00032968   5.683020 1.8669e-08
+weather_c_low                      0.00017992 0.00006677   2.694742 7.1953e-03
+weather_c_middle                   0.00015674 0.00006016   2.605506 9.3481e-03
+weather_c_high                     0.00029765 0.00007810   3.811227 1.4913e-04
+duration_years_x_weather_c_low    -0.00000347 0.00000604  -0.574867 5.6555e-01
+duration_years_x_weather_c_middle -0.00000441 0.00000505  -0.873114 3.8287e-01
+duration_years_x_weather_c_high    0.00000916 0.00000430   2.129836 3.3496e-02
+ppt_4_5                           -0.00019153 0.00001402 -13.656997  < 2.2e-16
+GDD_6_9                            0.00009438 0.00003627   2.602428 9.4316e-03
+ppt_6_9                            0.00001541 0.00001121   1.375416 1.6940e-01
+EDD_6_9                           -0.00932208 0.00023854 -39.078901  < 2.2e-16
+                                     
+bin_middle                        ***
+bin_high                          ***
+duration_years_low                ***
+duration_years_middle             ***
+duration_years_high               ***
+weather_c_low                     ** 
+weather_c_middle                  ** 
+weather_c_high                    ***
+duration_years_x_weather_c_low       
+duration_years_x_weather_c_middle    
+duration_years_x_weather_c_high   *  
+ppt_4_5                           ***
+GDD_6_9                           ** 
+ppt_6_9                              
+EDD_6_9                           ***
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
-RMSE: 1.47357     Adj. R2: 0.688428
-                Within R2: 0.186997
+RMSE: 1.43206     Adj. R2: 0.687028
+                Within R2: 0.188333
 
 ### PPT_4_5
 OLS estimation, Dep. Var.: log_y
-Observations: 22,970,456
+Observations: 24,743,270
 Weights: size
-Fixed-effects: OBJECTID: 2,960,571,  year: 25
+Fixed-effects: OBJECTID: 3,365,778,  year: 25
 Standard-errors: Clustered (FIPS) 
-                                     Estimate Std. Error    t value   Pr(>|t|)    
-bin_middle                        -0.00183678 0.00264246  -0.695101 4.8720e-01    
-bin_high                          -0.02164763 0.00322649  -6.709340 3.7514e-11 ***
-duration_years_low                 0.00216254 0.00033037   6.545818 1.0704e-10 ***
-duration_years_middle              0.00173791 0.00029195   5.952718 3.9802e-09 ***
-duration_years_high                0.00122697 0.00034383   3.568547 3.8085e-04 ***
-weather_c_low                      0.00029626 0.00010521   2.816025 4.9846e-03 ** 
-weather_c_middle                  -0.00036952 0.00006410  -5.764854 1.1761e-08 ***
-weather_c_high                    -0.00036808 0.00004064  -9.056971  < 2.2e-16 ***
-duration_years_x_weather_c_low    -0.00003619 0.00001163  -3.112231 1.9243e-03 ** 
-duration_years_x_weather_c_middle  0.00000266 0.00000589   0.451789 6.5155e-01    
-duration_years_x_weather_c_high    0.00002024 0.00000396   5.112443 4.0020e-07 ***
-GDD_4_5                            0.00026761 0.00004271   6.266331 6.1022e-10 ***
-GDD_6_9                            0.00009553 0.00003636   2.627420 8.7721e-03 ** 
-ppt_6_9                           -0.00000576 0.00001112  -0.518486 6.0427e-01    
-EDD_6_9                           -0.00917738 0.00023506 -39.042518  < 2.2e-16 ***
+                                     Estimate Std. Error    t value   Pr(>|t|)
+bin_middle                        -0.00029364 0.00285927  -0.102698 9.1823e-01
+bin_high                          -0.01920049 0.00352647  -5.444669 6.9504e-08
+duration_years_low                 0.00238660 0.00035683   6.688330 4.2942e-11
+duration_years_middle              0.00191678 0.00030681   6.247514 6.8407e-10
+duration_years_high                0.00127322 0.00034937   3.644336 2.8577e-04
+weather_c_low                      0.00030954 0.00010526   2.940866 3.3694e-03
+weather_c_middle                  -0.00035321 0.00007017  -5.033273 5.9860e-07
+weather_c_high                    -0.00035524 0.00004181  -8.496910  < 2.2e-16
+duration_years_x_weather_c_low    -0.00002743 0.00001019  -2.690810 7.2799e-03
+duration_years_x_weather_c_middle  0.00000293 0.00000542   0.540301 5.8914e-01
+duration_years_x_weather_c_high    0.00001483 0.00000342   4.340222 1.6100e-05
+GDD_4_5                            0.00030131 0.00004393   6.859513 1.4036e-11
+GDD_6_9                            0.00009240 0.00003651   2.531055 1.1567e-02
+ppt_6_9                            0.00001400 0.00001094   1.279601 2.0106e-01
+EDD_6_9                           -0.00910703 0.00023716 -38.399939  < 2.2e-16
+                                     
+bin_middle                           
+bin_high                          ***
+duration_years_low                ***
+duration_years_middle             ***
+duration_years_high               ***
+weather_c_low                     ** 
+weather_c_middle                  ***
+weather_c_high                    ***
+duration_years_x_weather_c_low    ** 
+duration_years_x_weather_c_middle    
+duration_years_x_weather_c_high   ***
+GDD_4_5                           ***
+GDD_6_9                           *  
+ppt_6_9                              
+EDD_6_9                           ***
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
-RMSE: 1.47127     Adj. R2: 0.6894  
-                Within R2: 0.189532
+RMSE: 1.42998     Adj. R2: 0.687937
+                Within R2: 0.190689
 
 ### GDD_6_9
 OLS estimation, Dep. Var.: log_y
-Observations: 22,970,456
+Observations: 24,743,270
 Weights: size
-Fixed-effects: OBJECTID: 2,960,571,  year: 25
+Fixed-effects: OBJECTID: 3,365,778,  year: 25
 Standard-errors: Clustered (FIPS) 
-                                     Estimate Std. Error    t value   Pr(>|t|)    
-bin_middle                         0.02068499 0.00626265   3.302911 1.0004e-03 ** 
-bin_high                           0.03932311 0.01499423   2.622550 8.8973e-03 ** 
-duration_years_low                 0.00300349 0.00049728   6.039833 2.3839e-09 ***
-duration_years_middle              0.00167403 0.00032348   5.175037 2.8990e-07 ***
-duration_years_high                0.00220323 0.00030672   7.183176 1.5890e-12 ***
-weather_c_low                      0.00003026 0.00004070   0.743505 4.5740e-01    
-weather_c_middle                   0.00014107 0.00004298   3.281950 1.0767e-03 ** 
-weather_c_high                     0.00022116 0.00007118   3.107115 1.9575e-03 ** 
-duration_years_x_weather_c_low    -0.00001322 0.00000450  -2.934961 3.4336e-03 ** 
-duration_years_x_weather_c_middle -0.00000600 0.00000248  -2.421494 1.5683e-02 *  
-duration_years_x_weather_c_high    0.00000359 0.00000309   1.160046 2.4638e-01    
-GDD_4_5                            0.00027622 0.00004439   6.222250 7.9824e-10 ***
-ppt_4_5                           -0.00020685 0.00001414 -14.630827  < 2.2e-16 ***
-ppt_6_9                           -0.00000651 0.00001139  -0.571577 5.6777e-01    
-EDD_6_9                           -0.00949554 0.00025948 -36.594074  < 2.2e-16 ***
+                                     Estimate Std. Error   t value   Pr(>|t|)
+bin_middle                         0.01924216 0.00643532   2.99009 2.8763e-03
+bin_high                           0.03938221 0.01564725   2.51688 1.2039e-02
+duration_years_low                 0.00315929 0.00047808   6.60830 7.1836e-11
+duration_years_middle              0.00196751 0.00037295   5.27549 1.7151e-07
+duration_years_high                0.00219252 0.00031244   7.01736 4.9000e-12
+weather_c_low                      0.00004865 0.00004219   1.15307 2.4923e-01
+weather_c_middle                   0.00012761 0.00004417   2.88921 3.9687e-03
+weather_c_high                     0.00016069 0.00007291   2.20410 2.7808e-02
+duration_years_x_weather_c_low    -0.00001095 0.00000376  -2.91642 3.6419e-03
+duration_years_x_weather_c_middle -0.00000377 0.00000237  -1.58669 1.1299e-01
+duration_years_x_weather_c_high    0.00000368 0.00000290   1.27127 2.0401e-01
+GDD_4_5                            0.00030019 0.00004586   6.54507 1.0747e-10
+ppt_4_5                           -0.00019968 0.00001429 -13.97053  < 2.2e-16
+ppt_6_9                            0.00001425 0.00001122   1.27019 2.0440e-01
+EDD_6_9                           -0.00933672 0.00026199 -35.63771  < 2.2e-16
+                                     
+bin_middle                        ** 
+bin_high                          *  
+duration_years_low                ***
+duration_years_middle             ***
+duration_years_high               ***
+weather_c_low                        
+weather_c_middle                  ** 
+weather_c_high                    *  
+duration_years_x_weather_c_low    ** 
+duration_years_x_weather_c_middle    
+duration_years_x_weather_c_high      
+GDD_4_5                           ***
+ppt_4_5                           ***
+ppt_6_9                              
+EDD_6_9                           ***
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
-RMSE: 1.47299     Adj. R2: 0.688674
-                Within R2: 0.187638
+RMSE: 1.4323     Adj. R2: 0.686924
+               Within R2: 0.188063
 
 ### PPT_6_9
 OLS estimation, Dep. Var.: log_y
-Observations: 22,970,456
+Observations: 24,743,270
 Weights: size
-Fixed-effects: OBJECTID: 2,960,571,  year: 25
+Fixed-effects: OBJECTID: 3,365,778,  year: 25
 Standard-errors: Clustered (FIPS) 
-                                     Estimate Std. Error    t value   Pr(>|t|)    
-bin_middle                         0.02253788 0.00304201   7.408883 3.3068e-13 ***
-bin_high                           0.02324002 0.00344124   6.753378 2.8179e-11 ***
-duration_years_low                 0.00314644 0.00029334  10.726254  < 2.2e-16 ***
-duration_years_middle              0.00195993 0.00028335   6.916907 9.6043e-12 ***
-duration_years_high                0.00124035 0.00031570   3.928839 9.2906e-05 ***
-weather_c_low                      0.00005597 0.00007740   0.723128 4.6982e-01    
-weather_c_middle                   0.00020080 0.00003496   5.743358 1.3287e-08 ***
-weather_c_high                    -0.00029431 0.00002803 -10.499836  < 2.2e-16 ***
-duration_years_x_weather_c_low    -0.00000578 0.00000755  -0.765584 4.4416e-01    
-duration_years_x_weather_c_middle -0.00001472 0.00000357  -4.125652 4.0932e-05 ***
-duration_years_x_weather_c_high    0.00000712 0.00000252   2.827082 4.8174e-03 ** 
-GDD_4_5                            0.00022886 0.00004183   5.471720 6.0041e-08 ***
-ppt_4_5                           -0.00021626 0.00001425 -15.181142  < 2.2e-16 ***
-GDD_6_9                            0.00014760 0.00003645   4.049754 5.6380e-05 ***
-EDD_6_9                           -0.00925985 0.00023029 -40.209990  < 2.2e-16 ***
+                                     Estimate Std. Error   t value   Pr(>|t|)
+bin_middle                         0.02548124 0.00314045   8.11388 1.8930e-15
+bin_high                           0.03059575 0.00355850   8.59793  < 2.2e-16
+duration_years_low                 0.00320235 0.00031725  10.09411  < 2.2e-16
+duration_years_middle              0.00215059 0.00030883   6.96360 7.0284e-12
+duration_years_high                0.00134803 0.00032196   4.18697 3.1480e-05
+weather_c_low                      0.00013914 0.00007608   1.82893 6.7790e-02
+weather_c_middle                   0.00022658 0.00003614   6.26970 5.9741e-10
+weather_c_high                    -0.00026979 0.00002961  -9.11190  < 2.2e-16
+duration_years_x_weather_c_low    -0.00001080 0.00000628  -1.71867 8.6070e-02
+duration_years_x_weather_c_middle -0.00001253 0.00000319  -3.92833 9.3088e-05
+duration_years_x_weather_c_high    0.00000446 0.00000226   1.97699 4.8394e-02
+GDD_4_5                            0.00025447 0.00004270   5.95915 3.8313e-09
+ppt_4_5                           -0.00021081 0.00001433 -14.71050  < 2.2e-16
+GDD_6_9                            0.00015621 0.00003666   4.26109 2.2821e-05
+EDD_6_9                           -0.00917291 0.00023242 -39.46761  < 2.2e-16
+                                     
+bin_middle                        ***
+bin_high                          ***
+duration_years_low                ***
+duration_years_middle             ***
+duration_years_high               ***
+weather_c_low                     .  
+weather_c_middle                  ***
+weather_c_high                    ***
+duration_years_x_weather_c_low    .  
+duration_years_x_weather_c_middle ***
+duration_years_x_weather_c_high   *  
+GDD_4_5                           ***
+ppt_4_5                           ***
+GDD_6_9                           ***
+EDD_6_9                           ***
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
-RMSE: 1.46463     Adj. R2: 0.692199
-                Within R2: 0.196836
+RMSE: 1.42353     Adj. R2: 0.690746
+                Within R2: 0.197973
 
 ### EDD_6_9
 OLS estimation, Dep. Var.: log_y
-Observations: 22,970,456
+Observations: 24,743,270
 Weights: size
-Fixed-effects: OBJECTID: 2,960,571,  year: 25
+Fixed-effects: OBJECTID: 3,365,778,  year: 25
 Standard-errors: Clustered (FIPS) 
-                                   Estimate Std. Error    t value   Pr(>|t|)    
-bin_middle                        -0.067906   0.004742 -14.319521  < 2.2e-16 ***
-bin_high                          -0.220353   0.010021 -21.989406  < 2.2e-16 ***
-duration_years_low                 0.002299   0.000443   5.194121 2.6258e-07 ***
-duration_years_middle              0.001052   0.000308   3.413717 6.7382e-04 ***
-duration_years_high                0.002960   0.000305   9.710543  < 2.2e-16 ***
-weather_c_low                     -0.009661   0.001951  -4.951988 9.0039e-07 ***
-weather_c_middle                  -0.007335   0.000564 -13.011881  < 2.2e-16 ***
-weather_c_high                    -0.010604   0.000363 -29.180106  < 2.2e-16 ***
-duration_years_x_weather_c_low    -0.000534   0.000194  -2.750628 6.0856e-03 ** 
-duration_years_x_weather_c_middle -0.000020   0.000036  -0.550402 5.8220e-01    
-duration_years_x_weather_c_high    0.000132   0.000031   4.332924 1.6633e-05 ***
-GDD_4_5                            0.000273   0.000045   6.064744 2.0565e-09 ***
-ppt_4_5                           -0.000204   0.000014 -14.291996  < 2.2e-16 ***
-GDD_6_9                            0.000040   0.000037   1.088674 2.7663e-01    
-ppt_6_9                            0.000016   0.000011   1.418378 1.5648e-01    
+                                      Estimate Std. Error    t value   Pr(>|t|)
+bin_middle                        -0.070577070   0.005020 -14.059835  < 2.2e-16
+bin_high                          -0.230085416   0.010920 -21.070113  < 2.2e-16
+duration_years_low                 0.002365089   0.000429   5.508769 4.9042e-08
+duration_years_middle              0.001223085   0.000329   3.718043 2.1508e-04
+duration_years_high                0.003014868   0.000331   9.112494  < 2.2e-16
+weather_c_low                     -0.012194188   0.002424  -5.030975 6.0559e-07
+weather_c_middle                  -0.007689174   0.000593 -12.969391  < 2.2e-16
+weather_c_high                    -0.010819998   0.000369 -29.339551  < 2.2e-16
+duration_years_x_weather_c_low    -0.000212216   0.000181  -1.173444 2.4097e-01
+duration_years_x_weather_c_middle  0.000000373   0.000034   0.011060 9.9118e-01
+duration_years_x_weather_c_high    0.000141993   0.000026   5.548489 3.9442e-08
+GDD_4_5                            0.000299192   0.000046   6.574038 8.9394e-11
+ppt_4_5                           -0.000201061   0.000014 -14.010609  < 2.2e-16
+GDD_6_9                            0.000057463   0.000039   1.479515 1.3940e-01
+ppt_6_9                            0.000031083   0.000011   2.845083 4.5559e-03
+                                     
+bin_middle                        ***
+bin_high                          ***
+duration_years_low                ***
+duration_years_middle             ***
+duration_years_high               ***
+weather_c_low                     ***
+weather_c_middle                  ***
+weather_c_high                    ***
+duration_years_x_weather_c_low       
+duration_years_x_weather_c_middle    
+duration_years_x_weather_c_high   ***
+GDD_4_5                           ***
+ppt_4_5                           ***
+GDD_6_9                              
+ppt_6_9                           ** 
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
-RMSE: 1.46879     Adj. R2: 0.690447
-                Within R2: 0.192265
+RMSE: 1.427     Adj. R2: 0.689237
+              Within R2: 0.194061
 
 

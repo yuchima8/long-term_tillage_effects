@@ -1,0 +1,129 @@
+Root directory: <repo>
+Crop: corn
+Cluster variable: FIPS
+       cell observations  fields counties years control_observations
+     <fctr>        <int>   <int>    <int> <int>                <int>
+1:  neither     15456256 3293521      764    25              6873335
+2: hot_only      3483823 1393228      501    25               993175
+3: dry_only      3483249 1821715      614    25              2034496
+4:  hot_dry      2830794 1638611      611    25              1008606
+   low_till_observations mean_low_till_duration  share_2012 edd_median  edd_min
+                   <int>                  <num>       <num>      <num>    <num>
+1:               8582921               8.929945 0.003542773   6.555369  0.00000
+2:               2490648               9.865382 0.035770474  27.080884 18.78837
+3:               1448753               7.945084 0.043979629   9.015232  0.00000
+4:               1822188               9.005968 0.199343364  31.389475 18.78741
+     edd_max ppt_median   ppt_min   ppt_max edd_threshold_hot ppt_threshold_dry
+       <num>      <num>     <num>     <num>             <num>             <num>
+1:  18.78702   410.4054 299.06294 1047.7903          18.78741          299.0551
+2: 122.96812   370.4521 299.09771  889.9330          18.78741          299.0551
+3:  18.77416   268.1492 148.62557  299.0509          18.78741          299.0551
+4: 135.13653   245.3121  88.12841  299.0551          18.78741          299.0551
+Estimating corn joint-cell model: spec = simple, sample = all_years
+NOTE: 510,852/0 fixed-effect singletons were removed (510,852 observations).
+      spec    sample                 quantity pct_effect_per_year
+    <char>    <char>                   <char>               <num>
+ 1: simple all_years           effect_neither          0.16124230
+ 2: simple all_years          effect_hot_only          0.21686428
+ 3: simple all_years          effect_dry_only          0.17329746
+ 4: simple all_years           effect_hot_dry          0.46618434
+ 5: simple all_years diff_hot_only_vs_neither          0.05553244
+ 6: simple all_years diff_dry_only_vs_neither          0.01203575
+ 7: simple all_years  diff_hot_dry_vs_neither          0.30445114
+ 8: simple all_years diff_hot_dry_vs_hot_only          0.24878055
+ 9: simple all_years diff_hot_dry_vs_dry_only          0.29238019
+10: simple all_years     compound_interaction          0.23671630
+    pct_effect_low_per_year pct_effect_high_per_year      p_value
+                      <num>                    <num>        <num>
+ 1:             0.097202787               0.22532278 7.917257e-07
+ 2:             0.146509792               0.28726819 1.484607e-09
+ 3:             0.107635877               0.23900211 2.270381e-07
+ 4:             0.382288823               0.55014998 1.010429e-27
+ 5:            -0.006821747               0.11792550 8.089610e-02
+ 6:            -0.037901822               0.06199828 6.367114e-01
+ 7:             0.220749286               0.38822290 9.537192e-13
+ 8:             0.173025332               0.32459305 1.177420e-10
+ 9:             0.202894851               0.38194545 1.450403e-10
+10:             0.149037514               0.32447185 1.186434e-07
+Estimating corn joint-cell model: spec = simple, sample = excl_2012
+NOTE: 518,097/0 fixed-effect singletons were removed (518,097 observations).
+      spec    sample                 quantity pct_effect_per_year
+    <char>    <char>                   <char>               <num>
+ 1: simple excl_2012           effect_neither          0.17389718
+ 2: simple excl_2012          effect_hot_only          0.29226894
+ 3: simple excl_2012          effect_dry_only          0.18555018
+ 4: simple excl_2012           effect_hot_dry          0.61183396
+ 5: simple excl_2012 diff_hot_only_vs_neither          0.11816627
+ 6: simple excl_2012 diff_dry_only_vs_neither          0.01163277
+ 7: simple excl_2012  diff_hot_dry_vs_neither          0.43717654
+ 8: simple excl_2012 diff_hot_dry_vs_hot_only          0.31863375
+ 9: simple excl_2012 diff_hot_dry_vs_dry_only          0.42549427
+10: simple excl_2012     compound_interaction          0.30696528
+    pct_effect_low_per_year pct_effect_high_per_year      p_value
+                      <num>                    <num>        <num>
+ 1:              0.11048231               0.23735223 7.544014e-08
+ 2:              0.22228943               0.36229730 2.505571e-16
+ 3:              0.11776457               0.25338168 7.948927e-08
+ 4:              0.51261255               0.71115331 8.588004e-34
+ 5:              0.05625692               0.18011392 1.824884e-04
+ 6:             -0.03937610               0.06266766 6.549491e-01
+ 7:              0.34805640               0.52637582 5.889801e-22
+ 8:              0.23794480               0.39938766 9.256693e-15
+ 9:              0.32748536               0.52359893 1.554362e-17
+10:              0.21179191               0.40222903 2.478278e-10
+Estimating corn joint-cell model: spec = full, sample = all_years
+NOTE: 510,852/0 fixed-effect singletons were removed (510,852 observations).
+      spec    sample                 quantity pct_effect_per_year
+    <char>    <char>                   <char>               <num>
+ 1:   full all_years           effect_neither          0.18116893
+ 2:   full all_years          effect_hot_only          0.23182045
+ 3:   full all_years          effect_dry_only          0.14656270
+ 4:   full all_years           effect_hot_dry          0.44252309
+ 5:   full all_years diff_hot_only_vs_neither          0.05055992
+ 6:   full all_years diff_dry_only_vs_neither         -0.03454365
+ 7:   full all_years  diff_hot_dry_vs_neither          0.26088152
+ 8:   full all_years diff_hot_dry_vs_hot_only          0.21021532
+ 9:   full all_years diff_hot_dry_vs_dry_only          0.29552726
+10:   full all_years     compound_interaction          0.24484354
+    pct_effect_low_per_year pct_effect_high_per_year      p_value
+                      <num>                    <num>        <num>
+ 1:              0.11225327               0.25013204 2.530410e-07
+ 2:              0.16245580               0.30123314 5.536502e-11
+ 3:              0.08311025               0.21005539 5.923674e-06
+ 4:              0.36293697               0.52217232 9.460940e-28
+ 5:             -0.01792635               0.11909310 1.479422e-01
+ 6:             -0.08497449               0.01591265 1.796051e-01
+ 7:              0.17602277               0.34581216 1.630155e-09
+ 8:              0.13919333               0.28128768 6.422576e-09
+ 9:              0.21179112               0.37933336 4.369485e-12
+10:              0.16295615               0.32679788 4.486529e-09
+Estimating corn joint-cell model: spec = full, sample = excl_2012
+NOTE: 518,097/0 fixed-effect singletons were removed (518,097 observations).
+      spec    sample                 quantity pct_effect_per_year
+    <char>    <char>                   <char>               <num>
+ 1:   full excl_2012           effect_neither          0.17704159
+ 2:   full excl_2012          effect_hot_only          0.31608864
+ 3:   full excl_2012          effect_dry_only          0.14839351
+ 4:   full excl_2012           effect_hot_dry          0.62678876
+ 5:   full excl_2012 diff_hot_only_vs_neither          0.13880131
+ 6:   full excl_2012 diff_dry_only_vs_neither         -0.02859745
+ 7:   full excl_2012  diff_hot_dry_vs_neither          0.44895234
+ 8:   full excl_2012 diff_hot_dry_vs_hot_only          0.30972113
+ 9:   full excl_2012 diff_hot_dry_vs_dry_only          0.47768640
+10:   full excl_2012     compound_interaction          0.33841536
+    pct_effect_low_per_year pct_effect_high_per_year      p_value
+                      <num>                    <num>        <num>
+ 1:              0.10928736               0.24484169 2.986916e-07
+ 2:              0.24802725               0.38419624 7.950930e-20
+ 3:              0.08460662               0.21222105 5.075010e-06
+ 4:              0.54063502               0.71301634 2.254096e-46
+ 5:              0.07228140               0.20536545 4.290752e-05
+ 6:             -0.08020368               0.02303543 2.776148e-01
+ 7:              0.36858506               0.52938397 5.373609e-28
+ 8:              0.23816352               0.38132982 2.004796e-17
+ 9:              0.39638906               0.55904957 8.355649e-31
+10:              0.25239385               0.42451068 1.158611e-14
+Warning messages:
+1: The VCOV matrix is not positive semi-definite and was 'fixed' (see ?vcov). 
+2: The VCOV matrix is not positive semi-definite and was 'fixed' (see ?vcov). 
+Wrote outputs to <repo>/code/output_linear_1999_2023/9_corn_low_till_duration_joint_edd_ppt_cells

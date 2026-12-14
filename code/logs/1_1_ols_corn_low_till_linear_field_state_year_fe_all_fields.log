@@ -1,0 +1,21 @@
+Loading corn field files: 9
+Estimation observations: 25,254,122
+Estimation fields: 3,876,630
+NOTE: 510,852/0 fixed-effect singletons were removed (510,852 observations).
+OLS estimation, Dep. Var.: log_yield
+Observations: 24,743,270
+Weights: size
+Fixed-effects: OBJECTID: 3,365,778,  year^state: 225
+Standard-errors: Clustered (FIPS) 
+                   Estimate Std. Error   t value   Pr(>|t|)    
+low_till_duration  0.001797 0.00028384   6.33005 4.1244e-10 ***
+GDD_4_5            0.000366 0.00007153   5.11548 3.9391e-07 ***
+PPT_4_5           -0.000150 0.00001840  -8.13522 1.6095e-15 ***
+GDD_6_9           -0.000096 0.00003812  -2.52480 1.1773e-02 *  
+PPT_6_9            0.000024 0.00000977   2.47170 1.3659e-02 *  
+EDD_6_9           -0.008573 0.00025942 -33.04866  < 2.2e-16 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+RMSE: 1.31455     Adj. R2: 0.736279
+                Within R2: 0.105704
+Outputs written to: <repo>/code/output_linear_1999_2023/1_corn_linear_field_state_year_all_fields

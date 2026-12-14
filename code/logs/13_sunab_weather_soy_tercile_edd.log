@@ -1,0 +1,26 @@
+Output: <repo>/code/output_linear_1999_2023/13_output_sunab_weather_binned/soy_tercile_edd_ref_k0
+Sample: 20,796,610 field-years | 3,246,097 fields | never-adopter fields 5.9%
+
+=== EDD_6_9 (tercile_edd) ===
+Error in feols(as.formula(paste("log_yield ~", paste(rhs, collapse = " + "),  : 
+  Error : vector memory limit of 32.0 Gb reached, see mem.maxVSize()
+Calls: lapply -> FUN -> feols
+Execution halted
+       70.58 real       153.95 user        35.29 sys
+          9640804352  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             5210806  page reclaims
+               91218  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 377  voluntary context switches
+             1204642  involuntary context switches
+       2140752911688  instructions retired
+        594085761417  cycles elapsed
+         25466101664  peak memory footprint

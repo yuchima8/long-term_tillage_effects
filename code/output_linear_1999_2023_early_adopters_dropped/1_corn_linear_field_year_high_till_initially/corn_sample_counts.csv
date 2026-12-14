@@ -1,0 +1,4 @@
+sample,observations,fields,counties,years
+full_cleaned_panel,38101158,3423307,799,25
+clean_control_or_continuous_low_till,21578992,3296607,799,25
+estimation_sample_after_weather_join,21575898,3295988,797,25

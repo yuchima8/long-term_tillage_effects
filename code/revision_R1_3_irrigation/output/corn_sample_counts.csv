@@ -1,0 +1,4 @@
+sample,observations,fields,low_till_obs,counties,area,crop
+rainfed,25254122,3876630,14344510,797,3915388106,corn
+irrigated_only,2704998,391580,1170419,635,462905078,corn
+all,27959120,4268210,15514929,797,4378293184,corn

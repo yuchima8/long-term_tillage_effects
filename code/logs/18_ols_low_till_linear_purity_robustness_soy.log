@@ -1,0 +1,81 @@
+Warning message:
+In setFixest_nthreads(as.integer(Sys.getenv("NTHREAD...:
+ OpenMP not detected: cannot use 8 threads, single-threaded mode instead. 
+Loading soy field files: 9
+Estimation sample (baseline): 22,384,762
+            used   (Mb) gc trigger    (Mb) limit (Mb)   max used    (Mb)
+Ncells    637076   34.1    1334194    71.3         NA     715788    38.3
+Vcells 393629116 3003.2 2767694380 21115.9      30720 3328989974 25398.2
+      period               group observations share_no_tillage_pixels
+      <char>              <char>        <int>                   <num>
+1: 1999-2007       clean_control      7650469            3.921328e-07
+2: 1999-2007 continuous_low_till      4191552            0.000000e+00
+3: 2008-2012       clean_control      1348333            0.000000e+00
+4: 2008-2012 continuous_low_till      2437900            1.640756e-06
+5: 2013-2023       clean_control       911300            0.000000e+00
+6: 2013-2023 continuous_low_till      5845208            1.710803e-07
+   purity_p10 purity_p25 purity_median share_purity_ge_0.8
+        <num>      <num>         <num>               <num>
+1:  0.6705340  0.8140002     0.9275013           0.7697045
+2:  0.5630209  0.6660947     0.8389987           0.5596841
+3:  0.6374199  0.7675991     0.8920366           0.6984410
+4:  0.5900636  0.7298187     0.9182101           0.6696545
+5:  0.6865587  0.8309717     0.9391963           0.7924888
+6:  0.6988043  0.9204411     1.0000000           0.8430824
+NOTE: 533,384/0 fixed-effect singletons were removed (533,384 observations).
+baseline     p=0.00  n=21,851,378  effect=0.181%/yr [0.142, 0.220]
+NOTE: 566,840/0 fixed-effect singletons were removed (566,840 observations).
+current_year p=0.60  n=20,071,536  effect=0.175%/yr [0.135, 0.214]
+NOTE: 628,237/0 fixed-effect singletons were removed (628,237 observations).
+history      p=0.60  n=13,679,854  effect=0.206%/yr [0.160, 0.252]
+NOTE: 159,711/0 fixed-effect singletons were removed (159,711 observations).
+all_years    p=0.60  n=5,697,874  effect=0.213%/yr [0.166, 0.260]
+NOTE: 606,169/0 fixed-effect singletons were removed (606,169 observations).
+current_year p=0.70  n=18,146,688  effect=0.168%/yr [0.128, 0.208]
+NOTE: 662,468/0 fixed-effect singletons were removed (662,468 observations).
+history      p=0.70  n=9,665,091  effect=0.258%/yr [0.203, 0.313]
+NOTE: 85,562/0 fixed-effect singletons were removed (85,562 observations).
+all_years    p=0.70  n=2,312,845  effect=0.259%/yr [0.204, 0.314]
+NOTE: 654,787/0 fixed-effect singletons were removed (654,787 observations).
+current_year p=0.80  n=15,804,221  effect=0.162%/yr [0.120, 0.203]
+NOTE: 653,417/0 fixed-effect singletons were removed (653,417 observations).
+history      p=0.80  n=6,828,076  effect=0.326%/yr [0.259, 0.393]
+NOTE: 58,117/0 fixed-effect singletons were removed (58,117 observations).
+all_years    p=0.80  n=1,183,636  effect=0.298%/yr [0.231, 0.364]
+NOTE: 712,706/0 fixed-effect singletons were removed (712,706 observations).
+current_year p=0.90  n=12,397,399  effect=0.158%/yr [0.114, 0.202]
+NOTE: 571,316/0 fixed-effect singletons were removed (571,316 observations).
+history      p=0.90  n=4,242,665  effect=0.423%/yr [0.336, 0.510]
+NOTE: 42,659/0 fixed-effect singletons were removed (42,659 observations).
+all_years    p=0.90  n=654,924  effect=0.359%/yr [0.291, 0.427]
+          filter threshold observations share_obs_kept pct_effect
+          <char>     <num>        <int>          <num>      <num>
+ 1:     baseline       0.0     21851378     0.97617200  0.1814321
+ 2: current_year       0.6     20071536     0.89666068  0.1747566
+ 3:      history       0.6     13679854     0.61112350  0.2058136
+ 4:    all_years       0.6      5697874     0.25454253  0.2132376
+ 5: current_year       0.7     18146688     0.81067147  0.1680935
+ 6:      history       0.7      9665091     0.43177100  0.2581226
+ 7:    all_years       0.7      2312845     0.10332230  0.2588183
+ 8: current_year       0.8     15804221     0.70602587  0.1615255
+ 9:      history       0.8      6828076     0.30503233  0.3257313
+10:    all_years       0.8      1183636     0.05287686  0.2977797
+11: current_year       0.9     12397399     0.55383207  0.1581149
+12:      history       0.9      4242665     0.18953362  0.4227693
+13:    all_years       0.9       654924     0.02925758  0.3591169
+    pct_effect_low pct_effect_high mean_duration_low_till
+             <num>           <num>                  <num>
+ 1:      0.1424125       0.2204668               9.756102
+ 2:      0.1352524       0.2142764              10.218127
+ 3:      0.1600494       0.2515986               9.189735
+ 4:      0.1664548       0.2600423              12.578474
+ 5:      0.1282038       0.2079991              10.716199
+ 6:      0.2032497       0.3130255               9.384398
+ 7:      0.2039647       0.3137018              14.944976
+ 8:      0.1202997       0.2027683              11.319643
+ 9:      0.2587388       0.3927686              10.083123
+10:      0.2311133       0.3644906              16.655191
+11:      0.1137843       0.2024651              12.220736
+12:      0.3359578       0.5096559              11.457369
+13:      0.2914531       0.4268264              18.032338
+Outputs written to: <repo>/code/output_linear_1999_2023/18_soy_linear_purity_robustness

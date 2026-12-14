@@ -1,3 +1,5 @@
+## Input: calibrated field-year panel, data/1_Field_yield_tillage_all/processed_smooth_1999_2023_calibrated/;
+## all fields kept (incl. early adopters); outputs go to code/output_*_1999_2023/.
 ###############################################################################
 ##  Leave-one-state-out validation of the low-till duration models
 ##
@@ -28,7 +30,7 @@
 ##
 ##
 ## Required layout under that folder:
-##   data/Field_yield_tillage/processed_smooth_1999_2023/<crop>_yield_tillage_XX_1999_2023.csv
+##   data/1_Field_yield_tillage_all/processed_smooth_1999_2023_calibrated/<crop>_yield_tillage_XX_1999_2023.csv
 ##   data/PRISM/PRISM_climate_1999_2023.csv
 ##   data/irrigation/field_irrigation_ever_only_irrigated.csv
 ## ============================================================================
@@ -61,8 +63,8 @@ find_root_dir <- function() {
     unique(out)
   }
   looks_like_root <- function(p) {
-    dir.exists(file.path(p, "data", "Field_yield_tillage",
-                         "processed_smooth_1999_2023")) &&
+    dir.exists(file.path(p, "data", "1_Field_yield_tillage_all",
+                         "processed_smooth_1999_2023_calibrated")) &&
       file.exists(file.path(p, "data", "PRISM", "PRISM_climate_1999_2023.csv"))
   }
   candidates <- character()
@@ -71,7 +73,7 @@ find_root_dir <- function() {
     if (is.character(ov) && length(ov) == 1L && nzchar(ov)) {
       if (!looks_like_root(ov))
         stop("ROOT_OVERRIDE is set to '", ov, "' but that folder does not contain\n",
-             "  data/Field_yield_tillage/processed_smooth_1999_2023/  and\n",
+             "  data/1_Field_yield_tillage_all/processed_smooth_1999_2023_calibrated/  and\n",
              "  data/PRISM/PRISM_climate_1999_2023.csv\n",
              "Fix the path or set it back to \"\" for automatic detection.")
       return(normalizePath(ov))
@@ -101,7 +103,7 @@ find_root_dir <- function() {
 
 root_dir   <- find_root_dir()
 data_dir   <- file.path(root_dir, "data")
-output_dir <- file.path(root_dir, "output_linear_1999_2023",
+output_dir <- file.path(root_dir, "code", "output_linear_1999_2023",
                         "8_leave_one_state_out_field_year")
 dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
 message("Project root : ", root_dir)
@@ -125,7 +127,7 @@ irr_ids <- as.character(fread(file.path(data_dir, "irrigation",
               "field_irrigation_ever_only_irrigated.csv"))$OBJECTID)
 
 build <- function(crop) {
-  fdir <- file.path(data_dir, "Field_yield_tillage", "processed_smooth_1999_2023")
+  fdir <- file.path(data_dir, "1_Field_yield_tillage_all", "processed_smooth_1999_2023_calibrated")
   fs <- list.files(fdir, pattern = paste0("^", crop,
         "_yield_tillage_[A-Z]{2}_1999_2023\\.csv$"), full.names = TRUE)
   if (!length(fs)) stop("No panel files found in ", fdir)
@@ -148,7 +150,8 @@ build <- function(crop) {
   dt <- dt[!OBJECTID %in% irr_ids]                                   # rainfed only
   omit <- unique(c(dt[year == 1999L & till_1_count == 1L, OBJECTID], # early adopters
                    dt[year == 2000L & till_1_count == 2L, OBJECTID]))
-  dt <- dt[!OBJECTID %in% omit]
+  # ALL-SAMPLE RERUN: early adopters (low till in 1999 or 1999-2000) are kept
+  # dt <- dt[!OBJECTID %in% omit]
   if (FIELD_FRAC < 1) {
     set.seed(SEED)
     ids <- unique(dt$OBJECTID)

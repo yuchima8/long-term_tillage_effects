@@ -1,0 +1,11 @@
+panel,crop,duration,change_pct,loss_avoided_pp,loss_avoided_share_pct
+A,Corn,duration_2012,-20.2,4.15,20.5
+A,Corn,duration_2023,-17.14,4.15,20.5
+A,Corn,continued_to_2035,-16.06,4.15,20.5
+A,Soybean,duration_2012,-14.83,2.09,14.1
+A,Soybean,duration_2023,-13.22,2.09,14.1
+A,Soybean,continued_to_2035,-12.75,2.09,14.1
+B,Corn,duration_2005,-26.09,3.13,12.0
+B,Corn,continued_to_2035,-22.96,3.13,12.0
+B,Soybean,duration_2005,-14.97,4.54,30.3
+B,Soybean,continued_to_2035,-10.43,4.54,30.3

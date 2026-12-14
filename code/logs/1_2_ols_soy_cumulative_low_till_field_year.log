@@ -1,0 +1,59 @@
+Project root : <repo>
+Output folder: <repo>/code/output_linear_1999_2023/4_soy_cumulative_field_year
+Reading 9 state file(s) for soy ...
+
+Sample composition (full sample)
+                           status observations  fields acres_M mean_cumulative
+                           <char>        <int>   <int>   <num>           <num>
+1:             currently low till     23395847 3543800  3444.4            9.93
+2:                  never adopted      9910102 2294630  1834.0            0.00
+3: reverted (currently high till)      8525102 2281976  1617.6            4.35
+published (restricted) sample: 22,384,762 of 41,831,051 field-years (53.5%)
+NOTE: 533,384/0 fixed-effect singletons were removed (533,384 observations).
+
+(1) published: continuous streak  [restricted]  obs 21,851,378 | adj R2 0.685036 | within R2 0.136389
+   streak               +0.001813 (0.000199)   +0.1814%  [+0.1424, +0.2205]  p=6.28e-19
+NOTE: 533,384/0 fixed-effect singletons were removed (533,384 observations).
+
+(2) identity check: cumulative  [restricted]  obs 21,851,378 | adj R2 0.685036 | within R2 0.136389
+   cum                  +0.001813 (0.000199)   +0.1814%  [+0.1424, +0.2205]  p=6.28e-19
+NOTE: 237,896/0 fixed-effect singletons were removed (237,896 observations).
+
+(3) cumulative  [full]  obs 41,593,155 | adj R2 0.709122 | within R2 0.112656
+   cum                  +0.001400 (0.000200)   +0.1401%  [+0.1008, +0.1793]  p=5.71e-12
+NOTE: 237,896/0 fixed-effect singletons were removed (237,896 observations).
+
+(4) cumulative + current practice  [full]  obs 41,593,155 | adj R2 0.709301 | within R2 0.113202
+   cum                  +0.001551 (0.000203)   +0.1552%  [+0.1153, +0.1951]  p=7.07e-14
+   current              -0.007256 (0.000714)   -0.7229%  [-0.8618, -0.5839]  p=7.38e-23
+
+Identity check (1) vs (2): 0.001812676699 vs 0.001812676699 -> IDENTICAL, so all later differences come from the SAMPLE
+NOTE: 533,384/0 fixed-effect singletons were removed (533,384 observations).
+
+(5) published: streak bins  [restricted]  obs 21,851,378 | adj R2 0.685044 | within R2 0.136410
+   1_4           +0.0188%  [-0.2414, +0.2796]  p=8.88e-01
+   5_9           +1.0873%  [+0.6557, +1.5207]  p=8.90e-07
+   10_14         +1.8608%  [+1.3292, +2.3952]  p=1.04e-11
+   15_19         +2.7797%  [+2.1143, +3.4495]  p=5.60e-16
+   20+           +3.3055%  [+2.4609, +4.1571]  p=2.59e-14
+NOTE: 237,896/0 fixed-effect singletons were removed (237,896 observations).
+
+(6) cumulative bins  [full]  obs 41,593,155 | adj R2 0.709093 | within R2 0.112567
+   1_4           +0.0914%  [-0.0957, +0.2788]  p=3.39e-01
+   5_9           +0.7519%  [+0.4643, +1.0402]  p=3.53e-07
+   10_14         +1.3083%  [+0.9056, +1.7127]  p=2.76e-10
+   15_19         +1.9070%  [+1.3739, +2.4428]  p=3.69e-12
+   20+           +2.4231%  [+1.7436, +3.1070]  p=3.93e-12
+NOTE: 237,896/0 fixed-effect singletons were removed (237,896 observations).
+
+(7) cumulative bins + current practice  [full]  obs 41,593,155 | adj R2 0.709283 | within R2 0.113148
+   1_4           +0.5461%  [+0.3602, +0.7323]  p=1.16e-08
+   5_9           +1.4429%  [+1.1596, +1.7269]  p=2.15e-22
+   10_14         +2.0954%  [+1.6970, +2.4954]  p=8.64e-24
+   15_19         +2.7189%  [+2.1920, +3.2484]  p=4.07e-23
+   20+           +3.2513%  [+2.5818, +3.9251]  p=7.39e-21
+   current       -0.8192%  [-0.9554, -0.6828]  p=2.17e-29
+
+Wrote <repo>/code/output_linear_1999_2023/4_soy_cumulative_field_year/soy_cumulative_terms.csv
+Wrote <repo>/code/output_linear_1999_2023/4_soy_cumulative_field_year/soy_cumulative_sample_composition.csv
+Wrote Fig. 3 inputs to <repo>/code/output_linear_1999_2023/1_soy_linear_field_year_high_till_initially_cumulative and <repo>/code/output_linear_1999_2023/1_soy_bins_field_year_high_till_initially_cumulative
