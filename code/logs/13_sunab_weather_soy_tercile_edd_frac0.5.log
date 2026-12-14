@@ -1,0 +1,41 @@
+Output: <repo>/code/output_linear_1999_2023/13_output_sunab_weather_binned/soy_tercile_edd_ref_k0_frac0.5
+Sample: 10,390,207 field-years | 1,622,657 fields | never-adopter fields 5.9%
+
+=== EDD_6_9 (tercile_edd) ===
+NOTE: 220,886/0 fixed-effect singletons were removed (220,886 observations).
+   weather_var    weather_bin    slope       se   pct        p
+        <char>         <char>    <num>    <num> <num>    <num>
+1:     EDD_6_9            low 0.001065 0.000315 0.107 7.15e-04
+2:     EDD_6_9         middle 0.001377 0.000268 0.138 2.79e-07
+3:     EDD_6_9           high 0.002601 0.000228 0.260 4.09e-30
+4:     EDD_6_9 high_minus_low 0.001536 0.000293 0.154 1.53e-07
+
+SA vs TWFE per-year slopes (% per low-till year)
+Key: <weather_var, weather_bin>
+   weather_var weather_bin    SA SA_lo SA_hi  TWFE
+        <char>      <char> <num> <num> <num> <num>
+1:     EDD_6_9        high 0.260 0.216 0.305 0.350
+2:     EDD_6_9         low 0.107 0.045 0.168 0.134
+3:     EDD_6_9      middle 0.138 0.085 0.190 0.106
+Warning message:
+Removed 18 rows containing missing values or values outside the scale range
+(`geom_segment()`). 
+Wrote <repo>/code/output_linear_1999_2023/13_output_sunab_weather_binned/soy_tercile_edd_ref_k0_frac0.5
+      272.27 real       188.70 user        53.22 sys
+         12535332864  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+            10750933  page reclaims
+               94528  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+              342339  voluntary context switches
+             1174374  involuntary context switches
+       2573758917805  instructions retired
+        778482258693  cycles elapsed
+         21932738560  peak memory footprint

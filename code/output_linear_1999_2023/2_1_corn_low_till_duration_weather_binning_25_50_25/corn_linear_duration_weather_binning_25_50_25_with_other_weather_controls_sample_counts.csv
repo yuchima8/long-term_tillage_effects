@@ -1,4 +1,4 @@
 sample,observations,fields,counties,years,low_till_observations,mean_low_till_duration
-full_cleaned_panel,49734268,4287518,798,25,,
-clean_controls_and_continuous_low_till_with_weather,26014018,3741900,794,25,11697356,7.7467947457528
-estimation_sample,23391541,3381656,794,25,10753030,7.86079170243178
+full_cleaned_panel,51439358,4408427,799,25,,
+clean_controls_and_continuous_low_till_with_weather,27959120,4268210,797,25,15514929,8.8391997797734
+estimation_sample,25254122,3876630,797,25,14344510,9.00255442674584

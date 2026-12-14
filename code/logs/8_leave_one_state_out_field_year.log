@@ -1,0 +1,98 @@
+Project root : <repo>
+Output folder: <repo>/code/output_linear_1999_2023/8_leave_one_state_out_field_year
+
+================================================================================================
+  CROP = corn
+================================================================================================
+Reading 9 state file(s) for corn ...
+full sample: 25,254,122 field-years | 3,876,630 fields | 9 states
+
+  dropped           obs   linear %/yr |       1-4      5-9    10-14    15-19      20+
+NOTE: 510,852/0 fixed-effect singletons were removed (510,852 observations).
+NOTE: 510,852/0 fixed-effect singletons were removed (510,852 observations).
+  none       24,743,270      +0.2122  |    0.723*   1.711*   2.814*   3.695*   4.050*
+NOTE: 468,935/0 fixed-effect singletons were removed (468,935 observations).
+NOTE: 468,935/0 fixed-effect singletons were removed (468,935 observations).
+  IA         20,244,193      +0.2030  |    0.814*   2.101*   2.833*   3.852*   3.908*
+NOTE: 454,771/0 fixed-effect singletons were removed (454,771 observations).
+NOTE: 454,771/0 fixed-effect singletons were removed (454,771 observations).
+  IL         21,115,162      +0.1819  |    0.405*   1.390*   2.453*   2.921*   2.969*
+NOTE: 469,224/0 fixed-effect singletons were removed (469,224 observations).
+NOTE: 469,224/0 fixed-effect singletons were removed (469,224 observations).
+  IN         22,329,054      +0.2469  |    0.831*   1.873*   3.178*   4.127*   4.717*
+NOTE: 463,887/0 fixed-effect singletons were removed (463,887 observations).
+NOTE: 463,887/0 fixed-effect singletons were removed (463,887 observations).
+  MI         23,321,997      +0.2250  |    0.792*   1.910*   3.124*   4.020*   4.260*
+NOTE: 438,549/0 fixed-effect singletons were removed (438,549 observations).
+NOTE: 438,549/0 fixed-effect singletons were removed (438,549 observations).
+  MN         21,336,661      +0.1844  |    0.767*   1.282*   2.361*   3.128*   3.494*
+NOTE: 451,078/0 fixed-effect singletons were removed (451,078 observations).
+NOTE: 451,078/0 fixed-effect singletons were removed (451,078 observations).
+  MO         23,404,100      +0.1989  |    0.889*   1.827*   2.925*   3.614*   4.002*
+NOTE: 458,995/0 fixed-effect singletons were removed (458,995 observations).
+NOTE: 458,995/0 fixed-effect singletons were removed (458,995 observations).
+  OH         22,646,591      +0.2339  |    0.699*   1.849*   3.039*   4.021*   4.469*
+NOTE: 421,283/0 fixed-effect singletons were removed (421,283 observations).
+NOTE: 421,283/0 fixed-effect singletons were removed (421,283 observations).
+  SD         22,559,584      +0.1975  |    0.536*   1.299*   2.226*   3.391*   4.001*
+NOTE: 460,145/0 fixed-effect singletons were removed (460,145 observations).
+NOTE: 460,145/0 fixed-effect singletons were removed (460,145 observations).
+  WI         20,988,767      +0.2265  |    0.676*   1.679*   2.926*   3.949*   4.312*
+
+================================================================================================
+  CROP = soy
+================================================================================================
+Reading 9 state file(s) for soy ...
+full sample: 22,384,762 field-years | 3,652,029 fields | 9 states
+
+  dropped           obs   linear %/yr |       1-4      5-9    10-14    15-19      20+
+NOTE: 533,384/0 fixed-effect singletons were removed (533,384 observations).
+NOTE: 533,384/0 fixed-effect singletons were removed (533,384 observations).
+  none       21,851,378      +0.1814  |    0.019    1.087*   1.861*   2.780*   3.306*
+NOTE: 472,286/0 fixed-effect singletons were removed (472,286 observations).
+NOTE: 472,286/0 fixed-effect singletons were removed (472,286 observations).
+  IA         18,427,974      +0.1937  |    0.059    1.195*   1.992*   3.246*   3.730*
+NOTE: 468,670/0 fixed-effect singletons were removed (468,670 observations).
+NOTE: 468,670/0 fixed-effect singletons were removed (468,670 observations).
+  IL         18,686,372      +0.1688  |   -0.155    1.078*   1.774*   2.525*   2.945*
+NOTE: 483,476/0 fixed-effect singletons were removed (483,476 observations).
+NOTE: 483,476/0 fixed-effect singletons were removed (483,476 observations).
+  IN         19,480,440      +0.1981  |    0.013    1.120*   1.993*   2.848*   3.457*
+NOTE: 488,700/0 fixed-effect singletons were removed (488,700 observations).
+NOTE: 488,700/0 fixed-effect singletons were removed (488,700 observations).
+  MI         20,565,914      +0.1775  |    0.043    1.175*   1.947*   2.799*   3.190*
+NOTE: 467,866/0 fixed-effect singletons were removed (467,866 observations).
+NOTE: 467,866/0 fixed-effect singletons were removed (467,866 observations).
+  MN         18,319,885      +0.1764  |    0.028    0.589*   1.420*   2.356*   2.992*
+NOTE: 496,840/0 fixed-effect singletons were removed (496,840 observations).
+NOTE: 496,840/0 fixed-effect singletons were removed (496,840 observations).
+  MO         19,661,708      +0.1463  |   -0.017    0.913*   1.500*   2.260*   2.657*
+NOTE: 500,173/0 fixed-effect singletons were removed (500,173 observations).
+NOTE: 500,173/0 fixed-effect singletons were removed (500,173 observations).
+  OH         18,999,538      +0.1820  |   -0.041    1.052*   1.854*   2.748*   3.329*
+NOTE: 451,197/0 fixed-effect singletons were removed (451,197 observations).
+NOTE: 451,197/0 fixed-effect singletons were removed (451,197 observations).
+  SD         20,089,827      +0.1997  |    0.107    1.332*   2.132*   3.140*   3.771*
+NOTE: 437,920/0 fixed-effect singletons were removed (437,920 observations).
+NOTE: 437,920/0 fixed-effect singletons were removed (437,920 observations).
+  WI         20,579,310      +0.1852  |   -0.030    1.057*   1.860*   2.809*   3.349*
+
+================================================================================================
+  Does any leave-one-out CI EXCLUDE the full-sample estimate?
+================================================================================================
+  linear model: 0 of 18 leave-one-out CIs exclude it
+  corn  full sample +0.2122 %/yr | range across drops +0.1819 to +0.2469
+  soy   full sample +0.1814 %/yr | range across drops +0.1463 to +0.1997
+  -> no single state overturns the result for either crop.
+  corn  20+ bin: full sample +4.050% | range across drops +2.969 to +4.717
+  soy   20+ bin: full sample +3.306% | range across drops +2.657 to +3.771
+  NOTE the bins are markedly less stable than the linear slope; report both ranges.
+
+Wrote FigA_loo_linear and FigB_loo_bins (.png / .pdf)
+
+Outputs in <repo>/code/output_linear_1999_2023/8_leave_one_state_out_field_year
+[1] "8_loo_all_estimates.csv" "8_loo_bins.csv"         
+[3] "8_loo_linear.csv"        "FigA_loo_linear.pdf"    
+[5] "FigA_loo_linear.png"     "FigB_loo_bins.pdf"      
+[7] "FigB_loo_bins.png"      
+DONE

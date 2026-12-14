@@ -1,0 +1,59 @@
+Project root : <repo>
+Output folder: <repo>/code/output_linear_1999_2023/4_corn_cumulative_field_year
+Reading 9 state file(s) for corn ...
+
+Sample composition (full sample)
+                           status observations  fields acres_M mean_cumulative
+                           <char>        <int>   <int>   <num>           <num>
+1:             currently low till     26178334 3765197  4112.8            9.31
+2:                  never adopted     10909612 2483863  1971.9            0.00
+3: reverted (currently high till)      9147004 2361776  1742.6            4.28
+published (restricted) sample: 25,254,122 of 46,234,950 field-years (54.6%)
+NOTE: 510,852/0 fixed-effect singletons were removed (510,852 observations).
+
+(1) published: continuous streak  [restricted]  obs 24,743,270 | adj R2 0.686596 | within R2 0.187210
+   streak               +0.002120 (0.000294)   +0.2122%  [+0.1545, +0.2699]  p=1.31e-12
+NOTE: 510,852/0 fixed-effect singletons were removed (510,852 observations).
+
+(2) identity check: cumulative  [restricted]  obs 24,743,270 | adj R2 0.686596 | within R2 0.187210
+   cum                  +0.002120 (0.000294)   +0.2122%  [+0.1545, +0.2699]  p=1.31e-12
+NOTE: 211,341/0 fixed-effect singletons were removed (211,341 observations).
+
+(3) cumulative  [full]  obs 46,023,609 | adj R2 0.709239 | within R2 0.188864
+   cum                  +0.001820 (0.000264)   +0.1822%  [+0.1304, +0.2340]  p=1.09e-11
+NOTE: 211,341/0 fixed-effect singletons were removed (211,341 observations).
+
+(4) cumulative + current practice  [full]  obs 46,023,609 | adj R2 0.709297 | within R2 0.189025
+   cum                  +0.001755 (0.000263)   +0.1757%  [+0.1240, +0.2274]  p=5.04e-11
+   current              +0.004394 (0.000946)   +0.4404%  [+0.2544, +0.6267]  p=3.95e-06
+
+Identity check (1) vs (2): 0.002119642584 vs 0.002119642584 -> IDENTICAL, so all later differences come from the SAMPLE
+NOTE: 510,852/0 fixed-effect singletons were removed (510,852 observations).
+
+(5) published: streak bins  [restricted]  obs 24,743,270 | adj R2 0.686573 | within R2 0.187153
+   1_4           +0.7230%  [+0.4327, +1.0143]  p=1.22e-06
+   5_9           +1.7111%  [+1.1898, +2.2350]  p=1.70e-10
+   10_14         +2.8143%  [+2.0926, +3.5410]  p=3.48e-14
+   15_19         +3.6954%  [+2.7146, +4.6856]  p=1.95e-13
+   20+           +4.0502%  [+2.9079, +5.2051]  p=3.94e-12
+NOTE: 211,341/0 fixed-effect singletons were removed (211,341 observations).
+
+(6) cumulative bins  [full]  obs 46,023,609 | adj R2 0.709163 | within R2 0.188652
+   1_4           +0.2985%  [+0.0782, +0.5194]  p=8.06e-03
+   5_9           +1.0170%  [+0.6407, +1.3947]  p=1.39e-07
+   10_14         +1.8156%  [+1.2664, +2.3679]  p=1.26e-10
+   15_19         +2.4353%  [+1.7050, +3.1709]  p=8.01e-11
+   20+           +3.3196%  [+2.3940, +4.2536]  p=2.57e-12
+NOTE: 211,341/0 fixed-effect singletons were removed (211,341 observations).
+
+(7) cumulative bins + current practice  [full]  obs 46,023,609 | adj R2 0.709239 | within R2 0.188864
+   1_4           -0.0501%  [-0.2734, +0.1737]  p=6.61e-01
+   5_9           +0.5227%  [+0.1620, +0.8846]  p=4.59e-03
+   10_14         +1.2618%  [+0.7364, +1.7899]  p=2.74e-06
+   15_19         +1.8655%  [+1.1612, +2.5747]  p=2.28e-07
+   20+           +2.7393%  [+1.8411, +3.6454]  p=2.50e-09
+   current       +0.5624%  [+0.3673, +0.7579]  p=2.12e-08
+
+Wrote <repo>/code/output_linear_1999_2023/4_corn_cumulative_field_year/corn_cumulative_terms.csv
+Wrote <repo>/code/output_linear_1999_2023/4_corn_cumulative_field_year/corn_cumulative_sample_composition.csv
+Wrote Fig. 3 inputs to <repo>/code/output_linear_1999_2023/1_corn_linear_field_year_high_till_initially_cumulative and <repo>/code/output_linear_1999_2023/1_corn_duration_bins_field_year_high_till_initially_cumulative

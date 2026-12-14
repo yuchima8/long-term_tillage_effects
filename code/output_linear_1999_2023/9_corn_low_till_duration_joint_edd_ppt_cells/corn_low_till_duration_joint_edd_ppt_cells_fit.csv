@@ -1,0 +1,5 @@
+spec,sample,observations,r2_within,crop
+simple,all_years,24743270,0.195816934744368,corn
+simple,excl_2012,23839157,0.170684013800814,corn
+full,all_years,24743270,0.201681768331197,corn
+full,excl_2012,23839157,0.17998416025466,corn

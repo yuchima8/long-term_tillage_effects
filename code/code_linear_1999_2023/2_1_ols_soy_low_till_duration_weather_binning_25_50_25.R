@@ -1,10 +1,12 @@
+## Input: calibrated field-year panel, data/1_Field_yield_tillage_all/processed_smooth_1999_2023_calibrated/;
+## all fields kept (incl. early adopters); outputs go to code/output_*_1999_2023/.
 ## =============================== PORTABLE PATHS ==============================
 ## Set ROOT_OVERRIDE to the folder that contains "data/" and leave everything else
 ## alone. If you leave it as "", the script locates the project automatically.
 ##
 ##
 ## Required layout under that folder:
-##   data/Field_yield_tillage/processed_smooth_1999_2023/<crop>_yield_tillage_XX_1999_2023.csv
+##   data/1_Field_yield_tillage_all/processed_smooth_1999_2023_calibrated/<crop>_yield_tillage_XX_1999_2023.csv
 ##   data/PRISM/PRISM_climate_1999_2023.csv
 ##   data/irrigation/field_irrigation_ever_only_irrigated.csv
 ##
@@ -34,8 +36,8 @@ find_root_dir <- function() {
   ## the project is identified by its DATA, not by a code/ subfolder, so the
   ## scripts can sit anywhere relative to the data
   looks_like_root <- function(p) {
-    dir.exists(file.path(p, "data", "Field_yield_tillage",
-                         "processed_smooth_1999_2023")) &&
+    dir.exists(file.path(p, "data", "1_Field_yield_tillage_all",
+                         "processed_smooth_1999_2023_calibrated")) &&
       file.exists(file.path(p, "data", "PRISM", "PRISM_climate_1999_2023.csv"))
   }
 
@@ -47,7 +49,7 @@ find_root_dir <- function() {
     if (is.character(ov) && length(ov) == 1L && nzchar(ov)) {
       if (!looks_like_root(ov))
         stop("ROOT_OVERRIDE is set to '", ov, "' but that folder does not contain\n",
-             "  data/Field_yield_tillage/processed_smooth_1999_2023/  and\n",
+             "  data/1_Field_yield_tillage_all/processed_smooth_1999_2023_calibrated/  and\n",
              "  data/PRISM/PRISM_climate_1999_2023.csv\n",
              "Fix the path or set it back to \"\" for automatic detection.")
       return(normalizePath(ov))
@@ -146,7 +148,6 @@ theme_binning <- function(base_size = 11) {
       legend.title = element_blank(),
       plot.title = element_text(face = "bold", color = "grey10", size = base_size + 3),
       plot.subtitle = element_text(color = "grey35", size = base_size),
-      plot.caption = element_text(color = "grey45", size = base_size - 2),
       plot.margin = margin(10, 14, 10, 10)
     )
 }
@@ -321,7 +322,7 @@ estimate_binning_model <- function(dt, weather_var, weather_label, cluster_var, 
 
 root_dir <- find_root_dir()
 data_dir <- file.path(root_dir, "data")
-output_dir <- file.path(root_dir, "output_linear_1999_2023", "2_1_soy_low_till_duration_weather_binning_25_50_25")
+output_dir <- file.path(root_dir, "code", "output_linear_1999_2023", "2_1_soy_low_till_duration_weather_binning_25_50_25")
 dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
 plot_dir <- file.path(output_dir, "figures")
 dir.create(plot_dir, recursive = TRUE, showWarnings = FALSE)
@@ -348,7 +349,7 @@ message("Target rows: ", target_rows)
 message("Cluster variable: ", cluster_var)
 message("Exclude years: ", if (length(exclude_years) == 0) "none" else paste(exclude_years, collapse = ", "))
 
-field_dir <- file.path(data_dir, "Field_yield_tillage", "processed_smooth_1999_2023")
+field_dir <- file.path(data_dir, "1_Field_yield_tillage_all", "processed_smooth_1999_2023_calibrated")
 pattern <- paste0("^", crop, "_yield_tillage_[A-Z]{2}_1999_2023\\.csv$")
 field_files <- list.files(field_dir, pattern = pattern, full.names = TRUE)
 if (length(field_files) == 0) stop("No field files found for crop = ", crop)
@@ -380,7 +381,8 @@ omit.fields = c(unique(dt[year == 1999 &
                             till_1_count == 1]$OBJECTID), unique(dt[year == 2000 &
                                                                       till_1_count == 2]$OBJECTID))
 
-dt <- dt[!OBJECTID %in% omit.fields]
+# ALL-SAMPLE RERUN: early adopters (low till in 1999 or 1999-2000) are kept
+# dt <- dt[!OBJECTID %in% omit.fields]
 
 dt[, log_y := log(yield_bu)]
 if (length(exclude_years) > 0) dt <- dt[!(year %in% exclude_years)]
@@ -598,8 +600,7 @@ make_single_weather_plot <- function(weather_id) {
       title = paste0("Low-till duration effect by ", weather_labels[[weather_id]], " bin"),
       subtitle = "Pooled binning estimator with focal-weather bins and additive controls for the other weather variables.",
       x = paste0(weather_labels[[weather_id]], " (raw ", weather_units[[weather_id]], " units)"),
-      y = y_label,
-      caption = paste("Reference duration: clean conventional-till controls. Fixed effects: field and year. Weights: field size.", exclude_years_note)
+      y = y_label
     ) +
     coord_cartesian(ylim = c(hist_floor, y_ceiling + 0.08 * y_span), clip = "off") +
     theme_binning()
@@ -639,8 +640,7 @@ combined <- ggplot() +
     title = "Conditional low-till duration effects from the binning estimator",
     subtitle = "Pooled estimator with focal-weather bins and additive controls for the other weather variables.",
     x = "Weather moderator value at bin median",
-    y = y_label,
-    caption = paste("Reference duration: clean conventional-till controls. Fixed effects: field and year. Weights: field size.", exclude_years_note)
+    y = y_label
   ) +
   coord_cartesian(ylim = c(global_hist_floor, global_y_ceiling + 0.08 * global_y_span), clip = "off") +
   theme_binning()

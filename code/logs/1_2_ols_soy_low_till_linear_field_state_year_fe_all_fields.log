@@ -1,0 +1,21 @@
+Loading soybean field files: 9
+Estimation observations: 22,384,762
+Estimation fields: 3,652,029
+NOTE: 533,384/0 fixed-effect singletons were removed (533,384 observations).
+OLS estimation, Dep. Var.: log_yield
+Observations: 21,851,378
+Weights: size
+Fixed-effects: OBJECTID: 3,118,645,  year^state: 225
+Standard-errors: Clustered (FIPS) 
+                   Estimate Std. Error   t value   Pr(>|t|)    
+low_till_duration  0.000989 0.00021138   4.67907 3.3976e-06 ***
+GDD_4_5            0.000633 0.00005848  10.82927  < 2.2e-16 ***
+PPT_4_5           -0.000090 0.00001867  -4.84042 1.5625e-06 ***
+GDD_6_9           -0.000164 0.00003914  -4.19609 3.0282e-05 ***
+PPT_6_9            0.000091 0.00000984   9.26559  < 2.2e-16 ***
+EDD_6_9           -0.005703 0.00018107 -31.49428  < 2.2e-16 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+RMSE: 1.19     Adj. R2: 0.723034
+             Within R2: 0.070712
+Outputs written to: <repo>/code/output_linear_1999_2023/1_soy_linear_field_state_year_all_fields

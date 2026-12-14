@@ -1,3 +1,5 @@
+## Input: calibrated field-year panel, data/1_Field_yield_tillage_all/processed_smooth_1999_2023_calibrated/;
+## all fields kept (incl. early adopters); outputs go to code/output_*_1999_2023/.
 ## =============================== PORTABLE PATHS ==============================
 ## Set ROOT_OVERRIDE to the folder that contains "data/" and leave everything else
 ## alone. If you leave it as "", the script locates the project automatically.
@@ -7,7 +9,7 @@
 ##   Cluster / anywhere      ROOT_OVERRIDE <- "/scratch/users/<you>/Tillage_effects"
 ##
 ## Required layout under that folder:
-##   data/Field_yield_tillage/processed_smooth_1999_2023/<crop>_yield_tillage_XX_1999_2023.csv
+##   data/1_Field_yield_tillage_all/processed_smooth_1999_2023_calibrated/<crop>_yield_tillage_XX_1999_2023.csv
 ##   data/PRISM/PRISM_climate_1999_2023.csv
 ##   data/irrigation/field_irrigation_ever_only_irrigated.csv
 ##
@@ -41,7 +43,7 @@ ROOT_OVERRIDE <- ""
 ##       Google Drive desktop (Win):  "G:/My Drive/Tillage_effects"
 ##       Colab: run  library(googledrive)  or mount the drive, then point ROOT at it.
 ##  2. Expected layout under ROOT:
-##       data/Field_yield_tillage/processed_smooth_1999_2023/soy_yield_tillage_XX_1999_2023.csv
+##       data/1_Field_yield_tillage_all/processed_smooth_1999_2023_calibrated/soy_yield_tillage_XX_1999_2023.csv
 ##       data/PRISM/PRISM_climate_1999_2023.csv
 ##       data/irrigation/field_irrigation_ever_only_irrigated.csv
 ##  3. MEMORY. Measured peak on the full nine-state run: 20 GB (corn), 16 GB (soy),
@@ -77,7 +79,7 @@ ROOT_OVERRIDE <- ""
 
 ## ============================ USER SETTINGS =================================
 ROOT       <- ""          # leave "" to auto-detect; see ROOT_OVERRIDE above
-OUTDIR     <- file.path(ROOT, "7_output_sunab")
+OUTDIR     <- file.path(ROOT, "code", "output_linear_1999_2023", "7_output_sunab")
 CROP       <- "soy"
 
 ## Reference period: which relative-period cells go into the omitted category.
@@ -91,7 +93,7 @@ CROP       <- "soy"
 ##                                          high in both crops and contaminates it
 REFERENCE  <- "k=-4:-1"
 
-FE         <- "field_year"   # "field_year" or "field_year_state"
+FE         <- Sys.getenv("SUNAB_FE", "field_year")   # "field_year" or "field_year_state" (env SUNAB_FE overrides)
 STATES     <- NULL           # NULL = all nine; else e.g. c("IA","IL")
 FIELD_FRAC <- 1              # 1 = all fields; else a fraction, e.g. 0.25
 SEED       <- 42
@@ -123,8 +125,8 @@ find_root_dir <- function() {
   ## the project is identified by its DATA, not by a code/ subfolder, so the
   ## scripts can sit anywhere relative to the data
   looks_like_root <- function(p) {
-    dir.exists(file.path(p, "data", "Field_yield_tillage",
-                         "processed_smooth_1999_2023")) &&
+    dir.exists(file.path(p, "data", "1_Field_yield_tillage_all",
+                         "processed_smooth_1999_2023_calibrated")) &&
       file.exists(file.path(p, "data", "PRISM", "PRISM_climate_1999_2023.csv"))
   }
 
@@ -136,7 +138,7 @@ find_root_dir <- function() {
     if (is.character(ov) && length(ov) == 1L && nzchar(ov)) {
       if (!looks_like_root(ov))
         stop("ROOT_OVERRIDE is set to '", ov, "' but that folder does not contain\n",
-             "  data/Field_yield_tillage/processed_smooth_1999_2023/  and\n",
+             "  data/1_Field_yield_tillage_all/processed_smooth_1999_2023_calibrated/  and\n",
              "  data/PRISM/PRISM_climate_1999_2023.csv\n",
              "Fix the path or set it back to \"\" for automatic detection.")
       return(normalizePath(ov))
@@ -177,7 +179,7 @@ find_root_dir <- function() {
 }
 
 if (!nzchar(ROOT)) ROOT <- find_root_dir()
-OUTDIR <- file.path(ROOT, "output_sunab")
+OUTDIR <- file.path(ROOT, "code", "output_linear_1999_2023", "7_output_sunab")
 dir.create(OUTDIR, recursive = TRUE, showWarnings = FALSE)
 DATA <- file.path(ROOT, "data")
 stopifnot(dir.exists(DATA))
@@ -205,7 +207,7 @@ cbin <- function(a) fifelse(a <= 2004, "2000-04", fifelse(a <= 2009, "2005-09",
 
 ## ------------------------------- load ---------------------------------------
 message("Reading ", CROP, " field-year panel ...")
-fdir <- file.path(DATA, "Field_yield_tillage", "processed_smooth_1999_2023")
+fdir <- file.path(DATA, "1_Field_yield_tillage_all", "processed_smooth_1999_2023_calibrated")
 fs <- list.files(fdir, pattern = paste0("^", CROP, "_yield_tillage_[A-Z]{2}_1999_2023\\.csv$"),
                  full.names = TRUE)
 if (!length(fs)) stop("No panel files found in ", fdir)
@@ -234,7 +236,8 @@ dt <- dt[!OBJECTID %in% as.character(irr$OBJECTID)]
 ## drop fields already in low till at the start of the panel
 omit <- unique(c(dt[year == 1999L & till_1_count == 1L, OBJECTID],
                  dt[year == 2000L & till_1_count == 2L, OBJECTID]))
-dt <- dt[!OBJECTID %in% omit]
+# ALL-SAMPLE RERUN: early adopters (low till in 1999 or 1999-2000) are kept
+# dt <- dt[!OBJECTID %in% omit]
 
 if (FIELD_FRAC < 1) {
   set.seed(SEED)

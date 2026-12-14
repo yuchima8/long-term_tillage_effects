@@ -1,0 +1,197 @@
+Loading soy field files: 9
+            used   (Mb) gc trigger   (Mb) limit (Mb)  max used   (Mb)
+Ncells   4737969  253.1   13080395  698.6         NA   4946932  264.2
+Vcells 353577991 2697.6  826299989 6304.2      61440 711511636 5428.5
+           sample observations  fields low_till_obs counties       area   crop
+           <char>        <int>   <int>        <int>    <int>      <num> <char>
+1:        rainfed     22384762 3652029     12474660      797 3452873407    soy
+2: irrigated_only      2285645  374150       928298      633  375136495    soy
+3:            all     24670407 4026179     13402958      797 3828009902    soy
+== soy | linear | rainfed
+NOTE: 533,384/0 fixed-effect singletons were removed (533,384 observations).
+OLS estimation, Dep. Var.: log_yield
+Observations: 21,851,378
+Weights: size
+Fixed-effects: OBJECTID: 3,118,645,  year: 25
+Standard-errors: Clustered (FIPS) 
+                   Estimate Std. Error    t value   Pr(>|t|)    
+low_till_duration  0.001813   0.000199   9.120035  < 2.2e-16 ***
+GDD_4_5            0.000559   0.000038  14.893278  < 2.2e-16 ***
+PPT_4_5           -0.000116   0.000014  -8.234115 7.6069e-16 ***
+GDD_6_9            0.000022   0.000028   0.787075 4.3148e-01    
+PPT_6_9            0.000099   0.000010   9.506537  < 2.2e-16 ***
+EDD_6_9           -0.005750   0.000147 -38.980555  < 2.2e-16 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+RMSE: 1.26902     Adj. R2: 0.685036
+                Within R2: 0.136389
+            used   (Mb) gc trigger    (Mb) limit (Mb)   max used    (Mb)
+Ncells   4875412  260.4   13080395   698.6         NA    5088057   271.8
+Vcells 679591104 5184.9 2056694112 15691.4      61440 1364872969 10413.2
+== soy | linear | all
+NOTE: 584,271/0 fixed-effect singletons were removed (584,271 observations).
+OLS estimation, Dep. Var.: log_yield
+Observations: 24,086,136
+Weights: size
+Fixed-effects: OBJECTID: 3,441,908,  year: 25
+Standard-errors: Clustered (FIPS) 
+                   Estimate Std. Error    t value   Pr(>|t|)    
+low_till_duration  0.001649   0.000214   7.711803 3.7749e-14 ***
+GDD_4_5            0.000538   0.000036  14.775624  < 2.2e-16 ***
+PPT_4_5           -0.000102   0.000015  -6.766599 2.5852e-11 ***
+GDD_6_9            0.000024   0.000028   0.867756 3.8579e-01    
+PPT_6_9            0.000104   0.000010  10.255066  < 2.2e-16 ***
+EDD_6_9           -0.005423   0.000171 -31.719236  < 2.2e-16 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+RMSE: 1.28752     Adj. R2: 0.684393
+                Within R2: 0.136295
+            used   (Mb) gc trigger    (Mb) limit (Mb)   max used    (Mb)
+Ncells   4875454  260.4   13080395   698.6         NA    5088057   271.8
+Vcells 366204702 2794.0 1316284232 10042.5      61440 1364872969 10413.2
+== soy | linear | all_interact
+NOTE: 584,271/0 fixed-effect singletons were removed (584,271 observations).
+OLS estimation, Dep. Var.: log_yield
+Observations: 24,086,136
+Weights: size
+Fixed-effects: OBJECTID: 3,441,908,  year: 25
+Standard-errors: Clustered (FIPS) 
+                             Estimate Std. Error    t value   Pr(>|t|)    
+low_till_duration            0.001498   0.000226   6.620580 6.6457e-11 ***
+GDD_4_5                      0.000539   0.000036  14.837866  < 2.2e-16 ***
+PPT_4_5                     -0.000103   0.000015  -6.890352 1.1456e-11 ***
+GDD_6_9                      0.000024   0.000028   0.883387 3.7730e-01    
+PPT_6_9                      0.000104   0.000010  10.269181  < 2.2e-16 ***
+EDD_6_9                     -0.005420   0.000171 -31.649920  < 2.2e-16 ***
+low_till_duration:irrigated  0.002362   0.000569   4.154020 3.6268e-05 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+RMSE: 1.28717     Adj. R2: 0.684561
+                Within R2: 0.136755
+            used   (Mb) gc trigger    (Mb) limit (Mb)   max used    (Mb)
+Ncells   4875499  260.4   13080395   698.6         NA    5088057   271.8
+Vcells 366209026 2794.0 1516500235 11570.0      61440 1364872969 10413.2
+== soy | linear | all_interact_full
+NOTE: 584,271/0 fixed-effect singletons were removed (584,271 observations).
+OLS estimation, Dep. Var.: log_yield
+Observations: 24,086,136
+Weights: size
+Fixed-effects: OBJECTID: 3,441,908,  year^irrigated: 50
+Standard-errors: Clustered (FIPS) 
+                             Estimate Std. Error    t value   Pr(>|t|)    
+low_till_duration            0.001813   0.000199   9.119098  < 2.2e-16 ***
+GDD_4_5                      0.000559   0.000038  14.891748  < 2.2e-16 ***
+PPT_4_5                     -0.000116   0.000014  -8.233269 7.6167e-16 ***
+GDD_6_9                      0.000022   0.000028   0.786994 4.3152e-01    
+PPT_6_9                      0.000099   0.000010   9.505561  < 2.2e-16 ***
+EDD_6_9                     -0.005750   0.000148 -38.976550  < 2.2e-16 ***
+low_till_duration:irrigated -0.001231   0.000787  -1.565478 1.1788e-01    
+irrigated:GDD_4_5           -0.000119   0.000070  -1.712247 8.7248e-02 .  
+irrigated:PPT_4_5            0.000082   0.000037   2.235061 2.5695e-02 *  
+irrigated:GDD_6_9            0.000104   0.000042   2.483152 1.3231e-02 *  
+irrigated:PPT_6_9            0.000033   0.000019   1.789309 7.3952e-02 .  
+irrigated:EDD_6_9            0.001427   0.000270   5.283225 1.6472e-07 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+RMSE: 1.28455     Adj. R2: 0.685844
+                Within R2: 0.13641 
+            used   (Mb) gc trigger    (Mb) limit (Mb)   max used    (Mb)
+Ncells   4876563  260.5   13080395   698.6         NA    5088057   271.8
+Vcells 366215895 2794.1 1747149071 13329.7      61440 1554844713 11862.6
+== soy | bins | rainfed
+NOTE: 533,384/0 fixed-effect singletons were removed (533,384 observations).
+OLS estimation, Dep. Var.: log_yield
+Observations: 21,851,378
+Weights: size
+Fixed-effects: OBJECTID: 3,118,645,  year: 25
+Standard-errors: Clustered (FIPS) 
+                          Estimate Std. Error    t value   Pr(>|t|)    
+till_duration_bin::1_4    0.000188   0.001329   0.141213 8.8774e-01    
+till_duration_bin::5_9    0.010814   0.002183   4.954394 8.9034e-07 ***
+till_duration_bin::10_14  0.018437   0.002670   6.905686 1.0376e-11 ***
+till_duration_bin::15_19  0.027418   0.003314   8.273853 5.6021e-16 ***
+till_duration_bin::20+    0.032520   0.004189   7.764117 2.5870e-14 ***
+GDD_4_5                   0.000559   0.000038  14.876720  < 2.2e-16 ***
+PPT_4_5                  -0.000116   0.000014  -8.217208 8.6611e-16 ***
+GDD_6_9                   0.000021   0.000028   0.737006 4.6134e-01    
+PPT_6_9                   0.000099   0.000011   9.433700  < 2.2e-16 ***
+EDD_6_9                  -0.005739   0.000148 -38.790573  < 2.2e-16 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+RMSE: 1.269     Adj. R2: 0.685044
+              Within R2: 0.13641 
+            used   (Mb) gc trigger    (Mb) limit (Mb)   max used    (Mb)
+Ncells   4882026  260.8   13080395   698.6         NA    5088057   271.8
+Vcells 679618790 5185.1 2012856530 15356.9      61440 1626856254 12412.0
+== soy | bins | all
+NOTE: 584,271/0 fixed-effect singletons were removed (584,271 observations).
+OLS estimation, Dep. Var.: log_yield
+Observations: 24,086,136
+Weights: size
+Fixed-effects: OBJECTID: 3,441,908,  year: 25
+Standard-errors: Clustered (FIPS) 
+                          Estimate Std. Error    t value   Pr(>|t|)    
+till_duration_bin::1_4    0.000410   0.001224   0.334756 7.3790e-01    
+till_duration_bin::5_9    0.010812   0.002130   5.075974 4.8214e-07 ***
+till_duration_bin::10_14  0.017111   0.002719   6.292663 5.1937e-10 ***
+till_duration_bin::15_19  0.025770   0.003417   7.541540 1.2898e-13 ***
+till_duration_bin::20+    0.029661   0.004434   6.689221 4.2729e-11 ***
+GDD_4_5                   0.000537   0.000036  14.763587  < 2.2e-16 ***
+PPT_4_5                  -0.000102   0.000015  -6.772777 2.4830e-11 ***
+GDD_6_9                   0.000023   0.000028   0.825050 4.0959e-01    
+PPT_6_9                   0.000104   0.000010  10.183764  < 2.2e-16 ***
+EDD_6_9                  -0.005415   0.000171 -31.753850  < 2.2e-16 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+RMSE: 1.28748     Adj. R2: 0.684412
+                Within R2: 0.136346
+            used   (Mb) gc trigger    (Mb) limit (Mb)   max used    (Mb)
+Ncells   4882011  260.8   13080395   698.6         NA    5088057   271.8
+Vcells 366232279 2794.2 1610285224 12285.6      61440 1626856254 12412.0
+== soy | bins | all_interact
+NOTE: 584,271/0 fixed-effect singletons were removed (584,271 observations).
+OLS estimation, Dep. Var.: log_yield
+Observations: 24,086,136
+Weights: size
+Fixed-effects: OBJECTID: 3,441,908,  year: 25
+Standard-errors: Clustered (FIPS) 
+                                    Estimate Std. Error    t value   Pr(>|t|)
+till_duration_bin::1_4             -0.001424   0.001433  -0.993223 3.2091e-01
+till_duration_bin::5_9              0.007910   0.002406   3.287755 1.0550e-03
+till_duration_bin::10_14            0.013666   0.003131   4.364827 1.4431e-05
+till_duration_bin::15_19            0.022326   0.003700   6.034332 2.4628e-09
+till_duration_bin::20+              0.026539   0.004692   5.656439 2.1678e-08
+till_duration_bin::1_4:irrigated    0.015318   0.004976   3.078384 2.1540e-03
+till_duration_bin::5_9:irrigated    0.026223   0.008826   2.971099 3.0583e-03
+till_duration_bin::10_14:irrigated  0.035793   0.009419   3.799902 1.5599e-04
+till_duration_bin::15_19:irrigated  0.040899   0.008962   4.563400 5.8427e-06
+till_duration_bin::20+:irrigated    0.043143   0.010839   3.980406 7.5201e-05
+GDD_4_5                             0.000539   0.000036  14.871280  < 2.2e-16
+PPT_4_5                            -0.000103   0.000015  -6.891234 1.1389e-11
+GDD_6_9                             0.000023   0.000028   0.845986 3.9782e-01
+PPT_6_9                             0.000104   0.000010  10.215174  < 2.2e-16
+EDD_6_9                            -0.005406   0.000172 -31.358170  < 2.2e-16
+                                      
+till_duration_bin::1_4                
+till_duration_bin::5_9             ** 
+till_duration_bin::10_14           ***
+till_duration_bin::15_19           ***
+till_duration_bin::20+             ***
+till_duration_bin::1_4:irrigated   ** 
+till_duration_bin::5_9:irrigated   ** 
+till_duration_bin::10_14:irrigated ***
+till_duration_bin::15_19:irrigated ***
+till_duration_bin::20+:irrigated   ***
+GDD_4_5                            ***
+PPT_4_5                            ***
+GDD_6_9                               
+PPT_6_9                            ***
+EDD_6_9                            ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+RMSE: 1.28707     Adj. R2: 0.684613
+                Within R2: 0.136897
+            used   (Mb) gc trigger    (Mb) limit (Mb)   max used    (Mb)
+Ncells   4882040  260.8   13080395   698.6         NA    5088057   271.8
+Vcells 366234589 2794.2 2226291252 16985.3      61440 1771642160 13516.6
+Outputs written to: <repo>/code/revision_R1_3_irrigation/output

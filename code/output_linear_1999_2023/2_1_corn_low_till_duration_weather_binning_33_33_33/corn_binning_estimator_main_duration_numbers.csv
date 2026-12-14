@@ -1,0 +1,6 @@
+"Weather variable","Largest effect bin","Duration effect per year (%)","95% CI low (%)","95% CI high (%)","p-value","Significance"
+"EDD, Jun-Sep","High",0.256,0.199,0.312,9.27e-19,"***"
+"GDD, Apr-May","Low",0.285,0.193,0.377,1.29e-09,"***"
+"GDD, Jun-Sep","Low",0.281,0.191,0.372,1.13e-09,"***"
+"PPT, Apr-May","Low",0.227,0.162,0.293,8.86e-12,"***"
+"PPT, Jun-Sep","Low",0.306,0.246,0.366,1.99e-23,"***"

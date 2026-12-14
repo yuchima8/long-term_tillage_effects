@@ -1,0 +1,41 @@
+Output: <repo>/code/output_linear_1999_2023/13_output_sunab_weather_binned/corn_tercile_edd_ref_k0_frac0.5
+Sample: 12,190,070 field-years | 1,813,766 fields | never-adopter fields 4.6%
+
+=== EDD_6_9 (tercile_edd) ===
+NOTE: 217,179/0 fixed-effect singletons were removed (217,179 observations).
+   weather_var    weather_bin    slope       se   pct        p
+        <char>         <char>    <num>    <num> <num>    <num>
+1:     EDD_6_9            low 0.002445 0.000382 0.245 1.62e-10
+2:     EDD_6_9         middle 0.001338 0.000331 0.134 5.22e-05
+3:     EDD_6_9           high 0.003099 0.000301 0.310 6.22e-25
+4:     EDD_6_9 high_minus_low 0.000654 0.000383 0.065 8.80e-02
+
+SA vs TWFE per-year slopes (% per low-till year)
+Key: <weather_var, weather_bin>
+   weather_var weather_bin    SA SA_lo SA_hi  TWFE
+        <char>      <char> <num> <num> <num> <num>
+1:     EDD_6_9        high 0.310 0.251 0.369 0.302
+2:     EDD_6_9         low 0.245 0.170 0.320 0.237
+3:     EDD_6_9      middle 0.134 0.069 0.199 0.122
+Warning message:
+Removed 18 rows containing missing values or values outside the scale range
+(`geom_segment()`). 
+Wrote <repo>/code/output_linear_1999_2023/13_output_sunab_weather_binned/corn_tercile_edd_ref_k0_frac0.5
+      573.65 real       229.56 user        95.31 sys
+          8242708480  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+            14996727  page reclaims
+              105823  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+             1358380  voluntary context switches
+             1984224  involuntary context switches
+       3283802494399  instructions retired
+       1041728276510  cycles elapsed
+         25756210176  peak memory footprint

@@ -1,0 +1,25 @@
+Root directory: <repo>
+Crop: soy
+Target rows: 50000000
+NOTE: 533,384/0 fixed-effect singletons were removed (533,384 observations).
+OLS estimation, Dep. Var.: log_y
+Observations: 21,851,378
+Weights: size
+Fixed-effects: OBJECTID: 3,118,645,  year: 25
+Standard-errors: Clustered (FIPS) 
+                          Estimate Std. Error    t value   Pr(>|t|)    
+till_duration_bin::1_4    0.000188   0.001329   0.141213 8.8774e-01    
+till_duration_bin::5_9    0.010814   0.002183   4.954394 8.9034e-07 ***
+till_duration_bin::10_14  0.018437   0.002670   6.905686 1.0376e-11 ***
+till_duration_bin::15_19  0.027418   0.003314   8.273853 5.6021e-16 ***
+till_duration_bin::20+    0.032520   0.004189   7.764117 2.5870e-14 ***
+GDD_4_5                   0.000559   0.000038  14.876720  < 2.2e-16 ***
+PPT_4_5                  -0.000116   0.000014  -8.217208 8.6611e-16 ***
+GDD_6_9                   0.000021   0.000028   0.737006 4.6134e-01    
+PPT_6_9                   0.000099   0.000011   9.433700  < 2.2e-16 ***
+EDD_6_9                  -0.005739   0.000148 -38.790573  < 2.2e-16 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+RMSE: 1.269     Adj. R2: 0.685044
+              Within R2: 0.13641 
+Done. Outputs written to <repo>/code/output_linear_1999_2023/1_soy_bins_field_year_high_till_initially

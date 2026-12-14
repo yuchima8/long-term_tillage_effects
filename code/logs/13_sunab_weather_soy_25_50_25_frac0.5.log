@@ -1,0 +1,102 @@
+Output: <repo>/code/output_linear_1999_2023/13_output_sunab_weather_binned/soy_25_50_25_ref_k0_frac0.5
+Sample: 10,390,207 field-years | 1,622,657 fields | never-adopter fields 5.9%
+
+=== GDD_4_5 (25_50_25) ===
+  2 thin cell(s) (985 obs, 0.02% of treated) folded into the reference
+NOTE: 220,886/0 fixed-effect singletons were removed (220,886 observations).
+   weather_var    weather_bin    slope       se   pct        p
+        <char>         <char>    <num>    <num> <num>    <num>
+1:     GDD_4_5            low 0.001606 0.000329 0.161 1.03e-06
+2:     GDD_4_5         middle 0.001119 0.000215 0.112 1.87e-07
+3:     GDD_4_5           high 0.003544 0.000284 0.355 9.16e-36
+4:     GDD_4_5 high_minus_low 0.001938 0.000331 0.194 4.95e-09
+
+=== PPT_4_5 (25_50_25) ===
+  2 thin cell(s) (2,494 obs, 0.04% of treated) folded into the reference
+NOTE: 220,886/0 fixed-effect singletons were removed (220,886 observations).
+   weather_var    weather_bin     slope       se    pct        p
+        <char>         <char>     <num>    <num>  <num>    <num>
+1:     PPT_4_5            low  0.001829 0.000266  0.183 6.33e-12
+2:     PPT_4_5         middle  0.001858 0.000237  0.186 4.06e-15
+3:     PPT_4_5           high  0.001304 0.000289  0.130 6.60e-06
+4:     PPT_4_5 high_minus_low -0.000526 0.000279 -0.053 5.95e-02
+
+=== GDD_6_9 (25_50_25) ===
+  2 thin cell(s) (2,273 obs, 0.04% of treated) folded into the reference
+NOTE: 220,886/0 fixed-effect singletons were removed (220,886 observations).
+   weather_var    weather_bin    slope       se   pct        p
+        <char>         <char>    <num>    <num> <num>    <num>
+1:     GDD_6_9            low 0.000885 0.000456 0.089 5.21e-02
+2:     GDD_6_9         middle 0.001185 0.000239 0.119 7.14e-07
+3:     GDD_6_9           high 0.003725 0.000272 0.373 1.06e-42
+4:     GDD_6_9 high_minus_low 0.002840 0.000457 0.284 5.28e-10
+
+=== PPT_6_9 (25_50_25) ===
+  2 thin cell(s) (2,865 obs, 0.05% of treated) folded into the reference
+NOTE: 220,886/0 fixed-effect singletons were removed (220,886 observations).
+   weather_var    weather_bin     slope       se    pct        p
+        <char>         <char>     <num>    <num>  <num>    <num>
+1:     PPT_6_9            low  0.001896 0.000285  0.190 2.80e-11
+2:     PPT_6_9         middle  0.002039 0.000237  0.204 7.99e-18
+3:     PPT_6_9           high  0.001320 0.000284  0.132 3.41e-06
+4:     PPT_6_9 high_minus_low -0.000576 0.000318 -0.058 6.99e-02
+
+=== EDD_6_9 (25_50_25) ===
+  2 thin cell(s) (3,720 obs, 0.06% of treated) folded into the reference
+NOTE: 220,886/0 fixed-effect singletons were removed (220,886 observations).
+   weather_var    weather_bin    slope       se   pct        p
+        <char>         <char>    <num>    <num> <num>    <num>
+1:     EDD_6_9            low 0.001175 0.000341 0.118 5.75e-04
+2:     EDD_6_9         middle 0.000913 0.000231 0.091 7.49e-05
+3:     EDD_6_9           high 0.003432 0.000261 0.344 1.58e-39
+4:     EDD_6_9 high_minus_low 0.002257 0.000374 0.226 1.60e-09
+
+SA vs TWFE per-year slopes (% per low-till year)
+Key: <weather_var, weather_bin>
+    weather_var weather_bin    SA  SA_lo SA_hi  TWFE
+         <char>      <char> <num>  <num> <num> <num>
+ 1:     EDD_6_9        high 0.344  0.293 0.395 0.350
+ 2:     EDD_6_9         low 0.118  0.051 0.185 0.134
+ 3:     EDD_6_9      middle 0.091  0.046 0.137 0.106
+ 4:     GDD_4_5        high 0.355  0.299 0.411 0.320
+ 5:     GDD_4_5         low 0.161  0.096 0.225 0.161
+ 6:     GDD_4_5      middle 0.112  0.070 0.154 0.081
+ 7:     GDD_6_9        high 0.373  0.320 0.427 0.377
+ 8:     GDD_6_9         low 0.089 -0.001 0.178 0.027
+ 9:     GDD_6_9      middle 0.119  0.072 0.165 0.067
+10:     PPT_4_5        high 0.130  0.074 0.187 0.122
+11:     PPT_4_5         low 0.183  0.131 0.235 0.184
+12:     PPT_4_5      middle 0.186  0.140 0.232 0.164
+13:     PPT_6_9        high 0.132  0.076 0.188 0.112
+14:     PPT_6_9         low 0.190  0.134 0.246 0.215
+15:     PPT_6_9      middle 0.204  0.158 0.251 0.202
+Warning messages:
+1: Removed 18 rows containing missing values or values outside the scale range
+(`geom_segment()`). 
+2: Removed 18 rows containing missing values or values outside the scale range
+(`geom_segment()`). 
+3: Removed 18 rows containing missing values or values outside the scale range
+(`geom_segment()`). 
+4: Removed 18 rows containing missing values or values outside the scale range
+(`geom_segment()`). 
+5: Removed 18 rows containing missing values or values outside the scale range
+(`geom_segment()`). 
+Wrote <repo>/code/output_linear_1999_2023/13_output_sunab_weather_binned/soy_25_50_25_ref_k0_frac0.5
+      917.43 real       490.08 user       210.11 sys
+         16648945664  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+            48237559  page reclaims
+               96206  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+              896880  voluntary context switches
+             3078556  involuntary context switches
+       6832926626897  instructions retired
+       2299026615226  cycles elapsed
+         25051679752  peak memory footprint

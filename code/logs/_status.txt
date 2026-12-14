@@ -1,0 +1,34 @@
+21:01:32 rc=0 72s 1_1_ols_corn_low_till_linear_field_year_fe_high_till_initially.R
+21:02:33 rc=0 61s 1_2_ols_soy_low_till_linear_field_year_fe_high_till_initially.R
+21:04:00 rc=0 87s 1_1_ols_corn_low_till_bins_field_year_high_till_initially.R
+21:05:09 rc=0 69s 1_2_ols_soy_low_till_bins_field_year_high_till_initially.R
+21:09:51 rc=1 282s 1_1_ols_corn_cumulative_low_till_field_year.R
+21:15:10 rc=0 319s 1_2_ols_soy_cumulative_low_till_field_year.R
+21:21:35 rc=0 385s 2_1_ols_corn_low_till_duration_weather_binning_25_50_25.R
+21:27:14 rc=0 339s 2_1_ols_soy_low_till_duration_weather_binning_25_50_25.R
+21:33:40 rc=0 386s 2_1_ols_corn_low_till_duration_weather_binning_33_33_33.R
+21:39:30 rc=0 350s 2_1_ols_soy_low_till_duration_weather_binning_33_33_33.R
+21:47:48 rc=0 498s 3_1_ols_corn_low_till_duration_edd69_binned.R
+21:54:41 rc=0 413s 3_2_ols_soy_low_till_duration_edd69_binned.R
+21:59:31 rc=0 290s 6_event_study_pre_post_adoption.R
+22:02:22 rc=0 171s 7_1_sunab_corn_k_less_than_0.R
+22:05:41 rc=0 199s 7_1_sunab_corn_k_m4_m1.R
+22:07:41 rc=0 120s 7_2_sunab_soy_k_less_than_0.R
+22:10:18 rc=0 157s 7_2_sunab_soy_k_m4_m1.R
+22:25:53 rc=0 935s 8_leave_one_state_out_field_year.R
+ALL_DONE
+22:32:12 rc=0 362s 1_1_ols_corn_cumulative (rerun, R_MAX_VSIZE=60Gb)
+22:40:18 rc=0 486s 4_2012_weather_fitted_yield_duration_scenarios.ipynb
+22:46:46 rc=0 388s 5_edd_binned_fitted_yields_2005_year_fe_duration_scenarios.ipynb
+08:58:15 rc=0 721s 7_1_sunab_corn_k_less_than_0 (state x year FE)
+09:13:03 rc=0 888s 7_1_sunab_corn_k_m4_m1 (state x year FE)
+09:23:18 rc=0 615s 7_2_sunab_soy_k_less_than_0 (state x year FE)
+09:36:11 rc=0 773s 7_2_sunab_soy_k_m4_m1 (state x year FE)
+09:37:40 rc=0 70s 10_twfe_event_time_bins_for_SA corn
+09:38:44 rc=0 64s 10_twfe_event_time_bins_for_SA soy
+21:37:56 rc=0 438s 9_ols_low_till_duration_joint_edd_ppt_cells.R CROP=corn
+21:44:01 rc=0 365s 9_ols_low_till_duration_joint_edd_ppt_cells.R CROP=soy
+16:25:15 rc=0 187s 13_joint_edd_ppt_cells_2012_scenario.R CROP=corn
+16:27:48 rc=0 153s 13_joint_edd_ppt_cells_2012_scenario.R CROP=soy
+17:06:48 rc=0 201s 13_joint_edd_ppt_cells_2012_scenario.R CROP=corn
+17:09:19 rc=0 151s 13_joint_edd_ppt_cells_2012_scenario.R CROP=soy

@@ -1,0 +1,129 @@
+Root directory: <repo>
+Crop: soy
+Cluster variable: FIPS
+       cell observations  fields counties years control_observations
+     <fctr>        <int>   <int>    <int> <int>                <int>
+1:  neither     13489166 3136535      768    25              6109727
+2: hot_only      3299383 1232449      454    25               924739
+3: dry_only      3299641 1692176      631    25              1993807
+4:  hot_dry      2296572 1382408      571    25               881829
+   low_till_observations mean_low_till_duration  share_2012 edd_median  edd_min
+                   <int>                  <num>       <num>      <num>    <num>
+1:               7379439               9.773296 0.003254538   7.269432  0.00000
+2:               2374644              10.857394 0.035004120  30.105196 21.09785
+3:               1305834               8.277530 0.035354149  10.087171  0.00000
+4:               1414743               9.182649 0.172822363  33.681775 21.12700
+     edd_max ppt_median   ppt_min   ppt_max edd_threshold_hot ppt_threshold_dry
+       <num>      <num>     <num>     <num>             <num>             <num>
+1:  21.09753   405.7601 296.72992 1047.7903          21.09753          296.7099
+2: 122.96812   375.3691 296.71268  808.6305          21.09753          296.7099
+3:  21.08737   264.3644 148.62557  296.7011          21.09753          296.7099
+4: 135.13653   247.9299  88.12841  296.7099          21.09753          296.7099
+Estimating soy joint-cell model: spec = simple, sample = all_years
+NOTE: 533,384/0 fixed-effect singletons were removed (533,384 observations).
+      spec    sample                 quantity pct_effect_per_year
+    <char>    <char>                   <char>               <num>
+ 1: simple all_years           effect_neither          0.11406039
+ 2: simple all_years          effect_hot_only          0.29979042
+ 3: simple all_years          effect_dry_only          0.06402245
+ 4: simple all_years           effect_hot_dry          0.39079912
+ 5: simple all_years diff_hot_only_vs_neither          0.18551843
+ 6: simple all_years diff_dry_only_vs_neither         -0.04998094
+ 7: simple all_years  diff_hot_dry_vs_neither          0.27642344
+ 8: simple all_years diff_hot_dry_vs_hot_only          0.09073668
+ 9: simple all_years diff_hot_dry_vs_dry_only          0.32656760
+10: simple all_years     compound_interaction          0.14078798
+    pct_effect_low_per_year pct_effect_high_per_year      p_value
+                      <num>                    <num>        <num>
+ 1:             0.073446447              0.154690818 3.660504e-08
+ 2:             0.252798359              0.346804515 5.818145e-36
+ 3:             0.006904209              0.121173309 2.802100e-02
+ 4:             0.319412496              0.462236544 6.125704e-27
+ 5:             0.140743498              0.230313381 4.411817e-16
+ 6:            -0.103885031              0.003952248 6.930808e-02
+ 7:             0.207614796              0.345279332 3.221005e-15
+ 8:             0.019683216              0.161840614 1.230742e-02
+ 9:             0.244645475              0.408556666 5.168957e-15
+10:             0.056155521              0.225492024 1.108562e-03
+Estimating soy joint-cell model: spec = simple, sample = excl_2012
+NOTE: 537,920/0 fixed-effect singletons were removed (537,920 observations).
+      spec    sample                 quantity pct_effect_per_year
+    <char>    <char>                   <char>               <num>
+ 1: simple excl_2012           effect_neither          0.11532968
+ 2: simple excl_2012          effect_hot_only          0.32625256
+ 3: simple excl_2012          effect_dry_only          0.06519431
+ 4: simple excl_2012           effect_hot_dry          0.47494629
+ 5: simple excl_2012 diff_hot_only_vs_neither          0.21067990
+ 6: simple excl_2012 diff_dry_only_vs_neither         -0.05007762
+ 7: simple excl_2012  diff_hot_dry_vs_neither          0.35920234
+ 8: simple excl_2012 diff_hot_dry_vs_hot_only          0.14821019
+ 9: simple excl_2012 diff_hot_dry_vs_dry_only          0.40948502
+10: simple excl_2012     compound_interaction          0.19838716
+    pct_effect_low_per_year pct_effect_high_per_year      p_value
+                      <num>                    <num>        <num>
+ 1:             0.074905971              0.155769723 2.218790e-08
+ 2:             0.278535405              0.373992423 4.642740e-41
+ 3:             0.005768833              0.124655091 3.152893e-02
+ 4:             0.394217039              0.555740453 7.065414e-31
+ 5:             0.162911076              0.258471510 5.085716e-18
+ 6:            -0.105303308              0.005178595 7.567435e-02
+ 7:             0.280783382              0.437682618 2.461565e-19
+ 8:             0.070684641              0.225795794 1.779861e-04
+ 9:             0.317049616              0.502005600 3.423787e-18
+10:             0.106093783              0.290765622 2.494376e-05
+Estimating soy joint-cell model: spec = full, sample = all_years
+NOTE: 533,384/0 fixed-effect singletons were removed (533,384 observations).
+      spec    sample                 quantity pct_effect_per_year
+    <char>    <char>                   <char>               <num>
+ 1:   full all_years           effect_neither          0.10643876
+ 2:   full all_years          effect_hot_only          0.29204687
+ 3:   full all_years          effect_dry_only          0.01869615
+ 4:   full all_years           effect_hot_dry          0.39849165
+ 5:   full all_years diff_hot_only_vs_neither          0.18541076
+ 6:   full all_years diff_dry_only_vs_neither         -0.08764932
+ 7:   full all_years  diff_hot_dry_vs_neither          0.29174235
+ 8:   full all_years diff_hot_dry_vs_hot_only          0.10613481
+ 9:   full all_years diff_hot_dry_vs_dry_only          0.37972450
+10:   full all_years     compound_interaction          0.19395413
+    pct_effect_low_per_year pct_effect_high_per_year      p_value
+                      <num>                    <num>        <num>
+ 1:              0.06559868               0.14729551 3.223434e-07
+ 2:              0.24419232               0.33992427 4.742050e-33
+ 3:             -0.03922461               0.07665047 5.270333e-01
+ 4:              0.32680567               0.47022884 9.976174e-28
+ 5:              0.13574216               0.23510400 2.451066e-13
+ 6:             -0.14297048              -0.03229751 1.914730e-03
+ 7:              0.22237709               0.36115563 1.548643e-16
+ 8:              0.03280001               0.17952337 4.552501e-03
+ 9:              0.30113075               0.45837984 2.448312e-21
+10:              0.10649913               0.28148554 1.366841e-05
+Estimating soy joint-cell model: spec = full, sample = excl_2012
+NOTE: 537,920/0 fixed-effect singletons were removed (537,920 observations).
+      spec    sample                 quantity pct_effect_per_year
+    <char>    <char>                   <char>               <num>
+ 1:   full excl_2012           effect_neither          0.10020816
+ 2:   full excl_2012          effect_hot_only          0.33263679
+ 3:   full excl_2012          effect_dry_only          0.01606682
+ 4:   full excl_2012           effect_hot_dry          0.49037106
+ 5:   full excl_2012 diff_hot_only_vs_neither          0.23219594
+ 6:   full excl_2012 diff_dry_only_vs_neither         -0.08405711
+ 7:   full excl_2012  diff_hot_dry_vs_neither          0.38977231
+ 8:   full excl_2012 diff_hot_dry_vs_hot_only          0.15721133
+ 9:   full excl_2012 diff_hot_dry_vs_dry_only          0.47422804
+10:   full excl_2012     compound_interaction          0.24147141
+    pct_effect_low_per_year pct_effect_high_per_year      p_value
+                      <num>                    <num>        <num>
+ 1:              0.05962546               0.14080732 1.290962e-06
+ 2:              0.28457299               0.38072362 4.988279e-42
+ 3:             -0.04286095               0.07502934 5.931444e-01
+ 4:              0.40825332               0.57255596 9.147389e-32
+ 5:              0.18130987               0.28310787 3.500842e-19
+ 6:             -0.13994599              -0.02813694 3.221370e-03
+ 7:              0.31008176               0.46952618 7.890486e-22
+ 8:              0.07651641               0.23797132 1.334687e-04
+ 9:              0.38617839               0.56235492 3.819787e-26
+10:              0.14680488               0.33622743 5.640015e-07
+Warning messages:
+1: The VCOV matrix is not positive semi-definite and was 'fixed' (see ?vcov). 
+2: The VCOV matrix is not positive semi-definite and was 'fixed' (see ?vcov). 
+Wrote outputs to <repo>/code/output_linear_1999_2023/9_soy_low_till_duration_joint_edd_ppt_cells

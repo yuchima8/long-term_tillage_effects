@@ -1,0 +1,25 @@
+Root directory: <repo>
+Crop: corn
+Target rows: 80000000
+NOTE: 510,852/0 fixed-effect singletons were removed (510,852 observations).
+OLS estimation, Dep. Var.: log_y
+Observations: 24,743,270
+Weights: size
+Fixed-effects: OBJECTID: 3,365,778,  year: 25
+Standard-errors: Clustered (FIPS) 
+                          Estimate Std. Error   t value   Pr(>|t|)    
+till_duration_bin::1_4    0.007204   0.001473   4.89075 1.2194e-06 ***
+till_duration_bin::5_9    0.016966   0.002621   6.47247 1.6996e-10 ***
+till_duration_bin::10_14  0.027754   0.003594   7.72297 3.4753e-14 ***
+till_duration_bin::15_19  0.036288   0.004849   7.48372 1.9452e-13 ***
+till_duration_bin::20+    0.039703   0.005632   7.04951 3.9448e-12 ***
+GDD_4_5                   0.000281   0.000045   6.28420 5.4669e-10 ***
+PPT_4_5                  -0.000199   0.000014 -14.02872  < 2.2e-16 ***
+GDD_6_9                   0.000088   0.000036   2.42988 1.5327e-02 *  
+PPT_6_9                   0.000015   0.000011   1.38176 1.6744e-01    
+EDD_6_9                  -0.009210   0.000234 -39.35911  < 2.2e-16 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+RMSE: 1.4331     Adj. R2: 0.686573
+               Within R2: 0.187153
+Done. Outputs written to <repo>/code/output_linear_1999_2023/1_corn_duration_bins_field_year_high_till_initially
