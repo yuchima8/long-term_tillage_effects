@@ -38,10 +38,6 @@ Estimation scripts are in `code/code_linear_1999_2023/` unless another folder is
 | Table S9 | — | `5c_weather_conditions_used_in_scenario_analysis_cmip6_clean.ipynb`, `code/tables/` |
 | Table S14 | — | `code/output_scenario_1999_2023/low_till_duration_distribution_fig3_bins_2005_2012_2023_2035.csv` (rows `crop = pooled`, column `pct_fields`) |
 
-`14_fig5_figS12_science_style.py` writes Fig. 5 with `MODEL=joint_cells` (`Fig5_cmip6_clean_joint_cells`), Fig. S12
-with the default `MODEL=edd_bins` (`Fig5_cmip6_clean`), and Fig. S13 with `MODEL=joint_cells`
-(`FigS12_no_gain_after_25_cmip6_clean_joint_cells`; the file name predates the current figure numbering).
-
 ## How to rerun
 
 ```bash
