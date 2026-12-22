@@ -53,11 +53,3 @@ Then the notebooks, from their own folders, with
 `jupyter nbconvert --to notebook --execute --inplace <notebook>`: `code_linear_1999_2023/4v_*` and `5v_*` (after
 `15_build_cmip6_county_ensemble.py` and script 19), then the visualization notebooks and scripts. Scripts find the
 repository root by walking up to `data/`; set `TILLAGE_ROOT=/path/to/repo` to override.
-
-## Not included
-
-- The processed field-level yield and tillage panel (`data/1_Field_yield_tillage_all/processed_smooth_1999_2023_calibrated/`)
-  and the field-level STaPL / QDANN quality files used by scripts 18–21; see `data/1_Field_yield_tillage_all/README.MD`.
-- Files larger than 50 MB: field fixed effects of scripts 9 and 19 (needed by notebooks 4v / 5v, so run script 19
-  before them), field-level fitted yields and eligible-field lists of 4v / 5v, and
-  `18_stapl_field_year_purity.rds` / `19_stapl_field_year_obs_number.rds`.
