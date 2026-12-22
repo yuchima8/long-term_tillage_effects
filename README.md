@@ -1,8 +1,7 @@
 # long-term_tillage_effects
 
 Code and summary outputs for the analysis of long-term low-till adoption and crop yields in the U.S. Corn Belt
-(field-level QDANN yields and STaPL tillage maps, 1999–2023). The repository contains only the code and outputs
-behind the results shown or cited in the manuscript.
+(field-level QDANN yields and STaPL tillage maps, 1999–2023). 
 
 ## Layout
 
